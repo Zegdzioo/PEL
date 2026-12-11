@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podstawy elektroniki – opracowanie pytań na kolokwium 2026/2027</title>
+<meta name="description" content="Opracowanie wszystkich 35 pytań z listy tematów na kolokwium wykładowe z Podstaw elektroniki 2026/2027: prawa Kirchhoffa, diody, tranzystory, RLC, wzmacniacz operacyjny, komparatory, bramki logiczne.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1c2330;
+  --muted: #5b6575;
+  --line: #dfe3ea;
+  --bg: #ffffff;
+  --side: #f5f7fa;
+  --accent: #1f5fbf;
+  --accent-soft: #eaf1fb;
+  --q: #f3f6fb;
+  --side-w: 300px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16.5px/1.62 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* sidebar */
+#side {
+  position: fixed; inset: 0 auto 0 0; width: var(--side-w);
+  background: var(--side); border-right: 1px solid var(--line);
+  overflow-y: auto; padding: 22px 18px 40px; font-size: 14px; line-height: 1.4;
+}
+#side .brand { font-weight: 700; font-size: 15px; margin: 0 0 4px; }
+#side .brand small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
+#filter {
+  width: 100%; margin: 14px 0 12px; padding: 8px 10px; font: inherit;
+  border: 1px solid var(--line); border-radius: 6px; background: #fff;
+}
+#side ol { list-style: none; margin: 0; padding: 0; }
+#side .navt { margin: 0 0 12px; }
+#side .navt > a { display: block; font-weight: 650; color: var(--ink); padding: 4px 6px; border-radius: 5px; }
+#side .navt ol a { display: block; color: var(--muted); padding: 3px 6px 3px 14px; border-radius: 5px; }
+#side .navt ol a b { color: var(--ink); font-weight: 600; margin-right: 2px; }
+#side a.active { background: var(--accent-soft); color: var(--accent) !important; }
+#side a:hover { text-decoration: none; background: #e9edf3; }
+
+/* main */
+main { margin-left: var(--side-w); padding: 34px 48px 80px; }
+.wrap { max-width: 860px; margin: 0 auto; }
+header.top { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 8px; }
+header.top h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+header.top p { margin: 4px 0; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chips a { font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); background: #fff; }
+.chips a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+section.topic > h1 {
+  font-size: 25px; line-height: 1.25; margin: 56px 0 14px; padding-top: 18px;
+  border-top: 3px solid var(--ink);
+}
+section.topic h2 {
+  font-size: 20px; line-height: 1.3; margin: 40px 0 10px; color: var(--ink);
+}
+section.topic h2 a.anchor { color: var(--line); margin-left: 6px; font-weight: 400; }
+section.topic h2:hover a.anchor { color: var(--muted); }
+p, ul, ol { margin: 10px 0; }
+li { margin: 4px 0; }
+li > p { margin: 4px 0; }
+
+blockquote.q {
+  margin: 12px 0 18px; padding: 10px 14px 10px 16px; background: var(--q);
+  border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; color: #2b3443; font-size: 15px;
+}
+blockquote.q p { margin: 2px 0; }
+.qlabel { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+
+figure { margin: 20px 0 24px; text-align: center; }
+figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; }
+figcaption { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+
+.tw { overflow-x: auto; margin: 14px 0; }
+table { border-collapse: collapse; font-size: 14.5px; min-width: 50%; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f1f4f8; font-weight: 650; }
+tbody tr:nth-child(even) td { background: #fafbfc; }
+
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.katex { font-size: 1.07em; }
+
+footer { margin-top: 70px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+
+#menu-btn, #totop { display: none; }
+#totop {
+  position: fixed; right: 18px; bottom: 18px; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 18px; cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+#totop.show { display: block; }
+
+@media (max-width: 960px) {
+  #side { transform: translateX(-100%); transition: transform .2s ease; z-index: 20; width: min(86vw, 340px); box-shadow: 0 0 30px rgba(0,0,0,.15); }
+  body.nav-open #side { transform: none; }
+  main { margin-left: 0; padding: 64px 18px 60px; }
+  html { scroll-padding-top: 60px; }
+  #side { padding-top: 60px; }
+  #menu-btn {
+    display: block; position: fixed; top: 10px; left: 10px; z-index: 30;
+    padding: 7px 12px; font: 600 14px system-ui, sans-serif; border-radius: 6px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer;
+  }
+  header.top h1 { font-size: 24px; }
+  section.topic > h1 { font-size: 21px; }
+  section.topic h2 { font-size: 18px; }
+}
+@media print {
+  #side, #menu-btn, #totop, .chips { display: none !important; }
+  main { margin: 0; padding: 0; }
+  section.topic > h1 { page-break-before: always; }
+  figure, blockquote, table { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<button id="menu-btn" aria-label="Spis treści">☰ Spis treści</button>
+<nav id="side" aria-label="Spis treści">
+  <p class="brand">Podstawy elektroniki<small>Opracowanie pytań na kolokwium 2026/2027</small></p>
+  <input id="filter" type="search" placeholder="Szukaj pytania…" aria-label="Szukaj pytania">
+  <ol id="toc">
+{{NAV}}
+  </ol>
+</nav>
+<main>
+<div class="wrap">
+<header class="top">
+  <h1>Podstawy elektroniki – opracowanie pytań na kolokwium</h1>
+  <p>Wszystkie 35 pytań z listy tematów na kolokwium wykładowe (rok akademicki 2026/2027), opracowane na podstawie materiałów z wykładów 1–7. Na kolokwium każde pytanie pochodzi z innego tematu.</p>
+  <div class="chips">
+    <a href="#t1">1. Kirchhoff, superpozycja</a><a href="#t2">2. Złącze PN, diody</a><a href="#t3">3. Tranzystory</a><a href="#t4">4. RLC, filtry</a><a href="#t5">5. Wzmacniacz operacyjny</a><a href="#t6">6. Komparatory</a><a href="#t7">7. Bramki logiczne</a>
+  </div>
+</header>
+{{CONTENT}}
+<footer>
+  Opracowanie studenckie na podstawie wykładów z Podstaw elektroniki (Instytut Fizyki, FTIMS PŁ, 2026). Oznaczenia i nazwy obszarów pracy przyjęto zgodnie ze slajdami wykładowymi. Rysunki wykonano na nowo (schemdraw, matplotlib).
+</footer>
+</div>
+</main>
+<button id="totop" aria-label="Do góry">↑</button>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}],
+      throwOnError: false
+    });
+  }
+  // anchors on questions
+  document.querySelectorAll("section.topic h2[id]").forEach(function (h) {
+    var a = document.createElement("a"); a.className = "anchor"; a.href = "#" + h.id; a.textContent = "#";
+    a.setAttribute("aria-label", "Link do pytania"); h.appendChild(a);
+  });
+  // mobile menu
+  var body = document.body;
+  document.getElementById("menu-btn").addEventListener("click", function () { body.classList.toggle("nav-open"); });
+  document.querySelectorAll("#side a").forEach(function (a) { a.addEventListener("click", function () { body.classList.remove("nav-open"); }); });
+  // filter
+  var f = document.getElementById("filter");
+  f.addEventListener("input", function () {
+    var q = f.value.trim().toLowerCase();
+    document.querySelectorAll("#toc > li").forEach(function (t) {
+      var any = false;
+      t.querySelectorAll("ol li").forEach(function (li) {
+        var hit = !q || li.textContent.toLowerCase().indexOf(q) >= 0 || t.firstElementChild.textContent.toLowerCase().indexOf(q) >= 0;
+        li.style.display = hit ? "" : "none"; if (hit) any = true;
+      });
+      t.style.display = any ? "" : "none";
+    });
+  });
+  // active link + to-top
+  var links = {}; document.querySelectorAll("#side a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  var heads = Array.prototype.slice.call(document.querySelectorAll("section.topic h1[id], section.topic h2[id]"));
+  var totop = document.getElementById("totop");
+  totop.addEventListener("click", function () { window.scrollTo({top: 0}); });
+  var cur = null;
+  function onScroll() {
+    totop.classList.toggle("show", window.scrollY > 800);
+    var y = window.scrollY + 90, id = null;
+    for (var i = 0; i < heads.length; i++) { if (heads[i].offsetTop <= y) id = heads[i].id; else break; }
+    if (id !== cur) {
+      if (cur && links[cur]) links[cur].classList.remove("active");
+      if (id && links[id]) { links[id].classList.add("active"); links[id].scrollIntoView({block: "nearest"}); }
+      cur = id;
+    }
+  }
+  window.addEventListener("scroll", onScroll, {passive: true}); onScroll();
+});
+</script>
+</body>
+</html>

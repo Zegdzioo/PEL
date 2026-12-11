@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podstawy elektroniki – opracowanie pytań na kolokwium 2026/2027</title>
+<meta name="description" content="Opracowanie wszystkich 35 pytań z listy tematów na kolokwium wykładowe z Podstaw elektroniki 2026/2027: prawa Kirchhoffa, diody, tranzystory, RLC, wzmacniacz operacyjny, komparatory, bramki logiczne.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1c2330;
+  --muted: #5b6575;
+  --line: #dfe3ea;
+  --bg: #ffffff;
+  --side: #f5f7fa;
+  --accent: #1f5fbf;
+  --accent-soft: #eaf1fb;
+  --q: #f3f6fb;
+  --side-w: 300px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16.5px/1.62 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* sidebar */
+#side {
+  position: fixed; inset: 0 auto 0 0; width: var(--side-w);
+  background: var(--side); border-right: 1px solid var(--line);
+  overflow-y: auto; padding: 22px 18px 40px; font-size: 14px; line-height: 1.4;
+}
+#side .brand { font-weight: 700; font-size: 15px; margin: 0 0 4px; }
+#side .brand small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
+#filter {
+  width: 100%; margin: 14px 0 12px; padding: 8px 10px; font: inherit;
+  border: 1px solid var(--line); border-radius: 6px; background: #fff;
+}
+#side ol { list-style: none; margin: 0; padding: 0; }
+#side .navt { margin: 0 0 12px; }
+#side .navt > a { display: block; font-weight: 650; color: var(--ink); padding: 4px 6px; border-radius: 5px; }
+#side .navt ol a { display: block; color: var(--muted); padding: 3px 6px 3px 14px; border-radius: 5px; }
+#side .navt ol a b { color: var(--ink); font-weight: 600; margin-right: 2px; }
+#side a.active { background: var(--accent-soft); color: var(--accent) !important; }
+#side a:hover { text-decoration: none; background: #e9edf3; }
+
+/* main */
+main { margin-left: var(--side-w); padding: 34px 48px 80px; }
+.wrap { max-width: 860px; margin: 0 auto; }
+header.top { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 8px; }
+header.top h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+header.top p { margin: 4px 0; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chips a { font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); background: #fff; }
+.chips a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+section.topic > h1 {
+  font-size: 25px; line-height: 1.25; margin: 56px 0 14px; padding-top: 18px;
+  border-top: 3px solid var(--ink);
+}
+section.topic h2 {
+  font-size: 20px; line-height: 1.3; margin: 40px 0 10px; color: var(--ink);
+}
+section.topic h2 a.anchor { color: var(--line); margin-left: 6px; font-weight: 400; }
+section.topic h2:hover a.anchor { color: var(--muted); }
+p, ul, ol { margin: 10px 0; }
+li { margin: 4px 0; }
+li > p { margin: 4px 0; }
+
+blockquote.q {
+  margin: 12px 0 18px; padding: 10px 14px 10px 16px; background: var(--q);
+  border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; color: #2b3443; font-size: 15px;
+}
+blockquote.q p { margin: 2px 0; }
+.qlabel { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+
+figure { margin: 20px 0 24px; text-align: center; }
+figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; }
+figcaption { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+
+.tw { overflow-x: auto; margin: 14px 0; }
+table { border-collapse: collapse; font-size: 14.5px; min-width: 50%; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f1f4f8; font-weight: 650; }
+tbody tr:nth-child(even) td { background: #fafbfc; }
+
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.katex { font-size: 1.07em; }
+
+footer { margin-top: 70px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+
+#menu-btn, #totop { display: none; }
+#totop {
+  position: fixed; right: 18px; bottom: 18px; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 18px; cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+#totop.show { display: block; }
+
+@media (max-width: 960px) {
+  #side { transform: translateX(-100%); transition: transform .2s ease; z-index: 20; width: min(86vw, 340px); box-shadow: 0 0 30px rgba(0,0,0,.15); }
+  body.nav-open #side { transform: none; }
+  main { margin-left: 0; padding: 64px 18px 60px; }
+  html { scroll-padding-top: 60px; }
+  #side { padding-top: 60px; }
+  #menu-btn {
+    display: block; position: fixed; top: 10px; left: 10px; z-index: 30;
+    padding: 7px 12px; font: 600 14px system-ui, sans-serif; border-radius: 6px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer;
+  }
+  header.top h1 { font-size: 24px; }
+  section.topic > h1 { font-size: 21px; }
+  section.topic h2 { font-size: 18px; }
+}
+@media print {
+  #side, #menu-btn, #totop, .chips { display: none !important; }
+  main { margin: 0; padding: 0; }
+  section.topic > h1 { page-break-before: always; }
+  figure, blockquote, table { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<button id="menu-btn" aria-label="Spis treści">☰ Spis treści</button>
+<nav id="side" aria-label="Spis treści">
+  <p class="brand">Podstawy elektroniki<small>Opracowanie pytań na kolokwium 2026/2027</small></p>
+  <input id="filter" type="search" placeholder="Szukaj pytania…" aria-label="Szukaj pytania">
+  <ol id="toc">
+<li class="navt"><a href="#t1">1. Układy prądu stałego: prawa Kirchhoffa i superpozycja</a><ol><li><a href="#p1">Pytanie 1. Prawa Kirchhoffa</a></li><li><a href="#p2">Pytanie 2. Metoda superpozycji</a></li><li><a href="#p3">Pytanie 3. Rezystancja zastępcza połączenia szeregowego i równoległego</a></li><li><a href="#p4">Pytanie 4. Pojemność zastępcza połączenia szeregowego i równoległego</a></li></ol></li>
+<li class="navt"><a href="#t2">2. Złącze PN i diody półprzewodnikowe</a><ol><li><a href="#p5">Pytanie 5. Działanie złącza p-n; polaryzacja zaporowa i przewodzenia</a></li><li><a href="#p6">Pytanie 6. Charakterystyka prądowo-napięciowa diody</a></li><li><a href="#p7">Pytanie 7. Prostownik z kondensatorem filtrującym</a></li><li><a href="#p8">Pytanie 8. Dioda Zenera i prosty stabilizator napięcia</a></li></ol></li>
+<li class="navt"><a href="#t3">3. Tranzystory bipolarne i unipolarne</a><ol><li><a href="#p9">Pytanie 9. Zasada działania BJT, charakterystyka przejściowa, symbole</a></li><li><a href="#p10">Pytanie 10. Trzy stany pracy BJT na charakterystyce wyjściowej</a></li><li><a href="#p11">Pytanie 11. Trzy układy pracy BJT</a></li><li><a href="#p12">Pytanie 12. Tranzystor JFET</a></li></ol></li>
+<li class="navt"><a href="#t4">4. Prąd przemienny, układy RLC, filtry pasywne</a><ol><li><a href="#p13">Pytanie 13. Szeregowy obwód RLC i częstotliwość rezonansowa</a></li><li><a href="#p14">Pytanie 14. Filtr dolnoprzepustowy RC</a></li><li><a href="#p15">Pytanie 15. Filtr górnoprzepustowy RC</a></li></ol></li>
+<li class="navt"><a href="#t5">5. Wzmacniacz operacyjny w układach analogowych</a><ol><li><a href="#p16">Pytanie 16. Wzmacniacz idealny a rzeczywisty; wzmocnienie różnicowe i składowej wspólnej</a></li><li><a href="#p17">Pytanie 17. Wzmacniacz nieodwracający</a></li><li><a href="#p18">Pytanie 18. Wzmacniacz odwracający</a></li><li><a href="#p19">Pytanie 19. Wzmacniacz różnicowy</a></li><li><a href="#p20">Pytanie 20. Układ różniczkujący</a></li></ol></li>
+<li class="navt"><a href="#t6">6. Komparatory</a><ol><li><a href="#p21">Pytanie 21. Problemy komparatora bez histerezy</a></li><li><a href="#p22">Pytanie 22. Komparator z histerezą w układzie nieodwracającym</a></li><li><a href="#p23">Pytanie 23. Komparator z histerezą w układzie odwracającym</a></li><li><a href="#p24">Pytanie 24. Komparator okienkowy</a></li></ol></li>
+<li class="navt"><a href="#t7">7. Bramki logiczne i układy kombinacyjne</a><ol><li><a href="#p25">Pytanie 25. Nierównoważność (XOR) i realizacja z bramek NAND</a></li><li><a href="#p26">Pytanie 26. Równoważność (XNOR) i realizacja z bramek NOR</a></li><li><a href="#p27">Pytanie 27. Bramka NAND zbudowana z bramek NOR</a></li><li><a href="#p28">Pytanie 28. Bramka NOR zbudowana z bramek NAND</a></li><li><a href="#p29">Pytanie 29. Standard napięć TTL</a></li><li><a href="#p30">Pytanie 30. Bezpośrednie łączenie wyjść bramek</a></li><li><a href="#p31">Pytanie 31. Nadmiarowe wejścia bramek TTL</a></li><li><a href="#p32">Pytanie 32. Nadmiarowe wejścia bramek CMOS</a></li><li><a href="#p33">Pytanie 33. Postać kanoniczna sumy</a></li><li><a href="#p34">Pytanie 34. Synteza możliwie prostej funkcji</a></li><li><a href="#p35">Pytanie 35. Funkcja $Y = \overline{A}\,\overline{C} + BD + C$ z bramek NAND</a></li></ol></li>
+  </ol>
+</nav>
+<main>
+<div class="wrap">
+<header class="top">
+  <h1>Podstawy elektroniki – opracowanie pytań na kolokwium</h1>
+  <p>Wszystkie 35 pytań z listy tematów na kolokwium wykładowe (rok akademicki 2026/2027), opracowane na podstawie materiałów z wykładów 1–7. Na kolokwium każde pytanie pochodzi z innego tematu.</p>
+  <div class="chips">
+    <a href="#t1">1. Kirchhoff, superpozycja</a><a href="#t2">2. Złącze PN, diody</a><a href="#t3">3. Tranzystory</a><a href="#t4">4. RLC, filtry</a><a href="#t5">5. Wzmacniacz operacyjny</a><a href="#t6">6. Komparatory</a><a href="#t7">7. Bramki logiczne</a>
+  </div>
+</header>
+<section class="topic" id="sec-t1"><h1 id="t1">Temat 1. Układy prądu stałego: prawa Kirchhoffa i superpozycja</h1>
+<h2 id="p1">Pytanie 1. Prawa Kirchhoffa</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Sformułować I i II prawo Kirchhoffa. Podać przykład zastosowania (z rysunkiem dowolnego obwodu) do co najmniej jednego wybranego węzła i jednego wybranego oczka układu.</p>
+</blockquote>
+<p><strong>Pojęcia.</strong> <em>Węzeł</em> to miejsce, w którym łączą się dwa lub więcej elementów obwodu. <em>Oczko</em> to część obwodu, która zaczyna się i kończy w tym samym węźle (zamknięta pętla).</p>
+<p><strong>I prawo Kirchhoffa (prądowe).</strong> Dla dowolnego węzła algebraiczna suma prądów wpływających i wypływających w danej chwili $t$ jest równa zeru:</p>
+<p>$$\sum_k I_k = 0 \qquad\Longleftrightarrow\qquad \sum I_{\text{wpływające}} = \sum I_{\text{wypływające}}$$</p>
+<p>Wynika to z zasady zachowania ładunku – w węźle ładunek się nie gromadzi.</p>
+<p><strong>II prawo Kirchhoffa (napięciowe).</strong> Algebraiczna suma napięć (SEM źródeł i spadków napięć na elementach) w zamkniętym oczku w danej chwili $t$ jest równa zeru:</p>
+<p>$$\sum_k U_k = 0$$</p>
+<p>Aby ustalić znaki, wybiera się zwrot obchodzenia oczka: napięcia zgodne z tym zwrotem są dodatnie, przeciwne – ujemne. Prawo wynika z zasady zachowania energii (obchodząc oczko wracamy do tego samego potencjału).</p>
+<p><strong>Przykład.</strong> Obwód z rys. 1.1 ma dwa źródła $E_1$, $E_2$, rezystory $R_1$, $R_2$, $R_3$ i dwa węzły A, B. Zakładamy zwroty prądów: $I_1$ płynie od $E_1$ przez $R_1$ do węzła A, $I_3$ od $E_2$ przez $R_3$ do węzła A, $I_2$ z węzła A przez $R_2$ do węzła B.</p>
+<figure><a href="img/r1_1.svg" target="_blank" rel="noopener"><img src="img/r1_1.svg" alt="Rys. 1.1. Obwód z dwoma źródłami – przykład do praw Kirchhoffa i superpozycji" loading="lazy"></a><figcaption>Rys. 1.1. Obwód z dwoma źródłami – przykład do praw Kirchhoffa i superpozycji</figcaption></figure>
+<ul>
+<li><strong>Węzeł A</strong> (I prawo): $\;I_1 + I_3 = I_2$</li>
+<li><strong>Oczko lewe</strong> $E_1 \to R_1 \to R_2$ (II prawo, obchodzimy zgodnie z ruchem wskazówek zegara): $\;E_1 - I_1R_1 - I_2R_2 = 0$</li>
+<li><strong>Oczko prawe</strong> $E_2 \to R_3 \to R_2$: $\;E_2 - I_3R_3 - I_2R_2 = 0$</li>
+</ul>
+<p>Trzy równania wystarczają do wyznaczenia trzech niewiadomych prądów. Prąd, który wyjdzie ujemny, ma w rzeczywistości zwrot przeciwny do założonego.</p>
+<h2 id="p2">Pytanie 2. Metoda superpozycji</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Wyjaśnić zasadę/metodę superpozycji dla liniowych obwodów elektrycznych, z rysunkiem przykładowego obwodu zawierającego co najmniej dwa niezależne źródła.</p>
+</blockquote>
+<p><strong>Zasada.</strong> Rozpływ prądów w <strong>liniowym</strong> obwodzie zawierającym $n$ niezależnych źródeł jest sumą $n$ rozpływów, które wywołuje każde z tych źródeł działające osobno. Pozostałe źródła „wyłączamy”:</p>
+<ul>
+<li>idealne źródło <strong>napięciowe</strong> zastępujemy <strong>zwarciem</strong> (zostaje jego rezystancja wewnętrzna $r$),</li>
+<li>idealne źródło <strong>prądowe</strong> zastępujemy <strong>rozwarciem</strong>.</li>
+</ul>
+<p>Wyniki cząstkowe sumujemy z uwzględnieniem zwrotów: $I_1 = I_1' + I_1''$, $I_2 = I_2' + I_2''$ itd.</p>
+<p>Metoda działa tylko dla obwodów liniowych (R, L, C o stałych parametrach). Nie stosuje się jej do obwodów z diodami ani do obliczania mocy ($P = I^2R$ nie jest funkcją liniową prądu).</p>
+<p><strong>Przykład</strong> – obwód z rys. 1.1, szukamy prądu $I_2$ w rezystorze $R_2$ (rys. 1.2).</p>
+<figure><a href="img/r1_2.svg" target="_blank" rel="noopener"><img src="img/r1_2.svg" alt="Rys. 1.2. Superpozycja: (a) działa tylko E₁, źródło E₂ zwarte; (b) działa tylko E₂, źródło E₁ zwarte" loading="lazy"></a><figcaption>Rys. 1.2. Superpozycja: (a) działa tylko E₁, źródło E₂ zwarte; (b) działa tylko E₂, źródło E₁ zwarte</figcaption></figure>
+<ol>
+<li><strong>Działa tylko $E_1$</strong> ($E_2$ zwarte). $R_2$ i $R_3$ są połączone równolegle, prąd źródła $I_1' = E_1 / (R_1 + R_2 \parallel R_3)$ dzieli się między nie:
+$$I_2' = \frac{E_1 R_3}{R_1R_2 + R_2R_3 + R_1R_3}$$</li>
+<li><strong>Działa tylko $E_2$</strong> ($E_1$ zwarte). Teraz równolegle są $R_1$ i $R_2$:
+$$I_2'' = \frac{E_2 R_1}{R_1R_2 + R_2R_3 + R_1R_3}$$</li>
+<li><strong>Suma:</strong>
+$$I_2 = I_2' + I_2'' = \frac{E_1 R_3 + E_2 R_1}{R_1R_2 + R_2R_3 + R_1R_3}$$</li>
+</ol>
+<p>Ten sam wynik daje rozwiązanie układu równań Kirchhoffa z pytania 1.</p>
+<h2 id="p3">Pytanie 3. Rezystancja zastępcza połączenia szeregowego i równoległego</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Wyprowadzić wzory na rezystancję układu szeregowo oraz równolegle połączonych rezystorów (z rysunkiem).</p>
+</blockquote>
+<figure><a href="img/r1_3.svg" target="_blank" rel="noopener"><img src="img/r1_3.svg" alt="Rys. 1.3. Rezystory połączone (a) szeregowo, (b) równolegle" loading="lazy"></a><figcaption>Rys. 1.3. Rezystory połączone (a) szeregowo, (b) równolegle</figcaption></figure>
+<p><strong>Połączenie szeregowe (rys. 1.3a).</strong> Przez wszystkie rezystory płynie ten sam prąd $I$. Z prawa Ohma $U_k = IR_k$, a z II prawa Kirchhoffa napięcie zasilania jest sumą spadków napięć:</p>
+<p>$$U = U_1 + U_2 + \dots + U_n = I(R_1 + R_2 + \dots + R_n) \equiv I R_Z$$</p>
+<p>$$\boxed{R_Z = \sum_{k=1}^{n} R_k}$$</p>
+<p><strong>Połączenie równoległe (rys. 1.3b).</strong> Na wszystkich rezystorach jest to samo napięcie $U$. Z prawa Ohma $I_k = U/R_k$, a z I prawa Kirchhoffa dla węzła prąd całkowity jest sumą prądów gałęzi:</p>
+<p>$$I = I_1 + I_2 + \dots + I_n = U\left(\frac{1}{R_1} + \frac{1}{R_2} + \dots + \frac{1}{R_n}\right) \equiv \frac{U}{R_Z}$$</p>
+<p>$$\boxed{\frac{1}{R_Z} = \sum_{k=1}^{n} \frac{1}{R_k}} \qquad\text{dla dwóch: } R_Z = \frac{R_1R_2}{R_1 + R_2}$$</p>
+<p>Rezystancja zastępcza połączenia równoległego jest zawsze mniejsza od najmniejszej z rezystancji składowych.</p>
+<h2 id="p4">Pytanie 4. Pojemność zastępcza połączenia szeregowego i równoległego</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Wyprowadzić wzory na pojemność układu szeregowo oraz równolegle połączonych kondensatorów (z rysunkiem).</p>
+</blockquote>
+<p>Podstawa: ładunek na okładkach kondensatora $q = C\,u$, a prąd $i = \dfrac{dq}{dt} = C\dfrac{du}{dt}$.</p>
+<figure><a href="img/r1_4.svg" target="_blank" rel="noopener"><img src="img/r1_4.svg" alt="Rys. 1.4. Kondensatory połączone (a) szeregowo, (b) równolegle" loading="lazy"></a><figcaption>Rys. 1.4. Kondensatory połączone (a) szeregowo, (b) równolegle</figcaption></figure>
+<p><strong>Połączenie równoległe (rys. 1.4b).</strong> Na wszystkich kondensatorach jest to samo napięcie $U$, a ładunki (i prądy) się sumują:</p>
+<p>$$Q = Q_1 + Q_2 + \dots + Q_n = (C_1 + C_2 + \dots + C_n)\,U \equiv C_Z U$$</p>
+<p>$$\boxed{C_Z = \sum_{k=1}^{n} C_k}$$</p>
+<p><strong>Połączenie szeregowe (rys. 1.4a).</strong> Przez wszystkie kondensatory płynie ten sam prąd $J(t)$, więc każdy gromadzi ten sam ładunek $Q$ (ładunek przemieszcza się tylko między sąsiednimi okładkami). Napięcia się sumują:</p>
+<p>$$U = U_1 + U_2 + \dots + U_n = Q\left(\frac{1}{C_1} + \frac{1}{C_2} + \dots + \frac{1}{C_n}\right) \equiv \frac{Q}{C_Z}$$</p>
+<p>Równoważnie (zapis z wykładu): $\dfrac{du}{dt} = \sum_k \dfrac{du_k}{dt} = J(t)\sum_k \dfrac{1}{C_k} = \dfrac{J(t)}{C_Z}$.</p>
+<p>$$\boxed{\frac{1}{C_Z} = \sum_{k=1}^{n} \frac{1}{C_k}} \qquad\text{dla dwóch: } C_Z = \frac{C_1C_2}{C_1 + C_2}$$</p>
+<p>Wzory dla kondensatorów mają postać „odwrotną” niż dla rezystorów: pojemności sumują się przy połączeniu równoległym.</p></section>
+<section class="topic" id="sec-t2"><h1 id="t2">Temat 2. Złącze PN i diody półprzewodnikowe</h1>
+<h2 id="p5">Pytanie 5. Działanie złącza p-n; polaryzacja zaporowa i przewodzenia</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Jak działa złącze p-n? Opisać polaryzację zaporową i w kierunku przewodzenia.</p>
+</blockquote>
+<p><strong>Materiały.</strong> Półprzewodnik typu <strong>n</strong> to krzem domieszkowany pierwiastkiem 5-wartościowym (np. antymon Sb) – nośnikami większościowymi są elektrony. Półprzewodnik typu <strong>p</strong> to krzem domieszkowany pierwiastkiem 3-wartościowym (np. bor B) – nośnikami większościowymi są dziury.</p>
+<figure><a href="img/r2_1.svg" target="_blank" rel="noopener"><img src="img/r2_1.svg" alt="Rys. 2.1. Złącze p-n: obszar zubożony z jonami domieszek i bariera potencjału" loading="lazy"></a><figcaption>Rys. 2.1. Złącze p-n: obszar zubożony z jonami domieszek i bariera potencjału</figcaption></figure>
+<p><strong>Złącze niespolaryzowane (stan równowagi).</strong></p>
+<ol>
+<li>Po zetknięciu obu obszarów nośniki większościowe dyfundują przez granicę: elektrony z n do p, dziury z p do n, i tam rekombinują.</li>
+<li>Przy granicy powstaje <strong>obszar zubożony</strong> (warstwa zaporowa), prawie pozbawiony swobodnych nośników. Zostają w nim nieskompensowane jony domieszek: ujemne jony akceptorowe po stronie p i dodatnie jony donorowe po stronie n.</li>
+<li>Ładunek jonów wytwarza pole elektryczne i <strong>barierę potencjału</strong> – napięcie dyfuzyjne $U_J$: <strong>0,6–0,8 V dla krzemu</strong>, 0,2–0,3 V dla germanu.</li>
+<li>Ustala się równowaga: dyfuzję nośników większościowych hamuje bariera, a dryf nośników mniejszościowych (generowanych termicznie) bariera wspomaga. Wypadkowy prąd nie płynie.</li>
+</ol>
+<p><strong>Polaryzacja zaporowa</strong> (rys. 2.2a): „+” do obszaru <strong>n</strong> (katody), „−” do obszaru <strong>p</strong> (anody).</p>
+<ul>
+<li>Pole zewnętrzne dodaje się do pola bariery – bariera rośnie, obszar zubożony się <strong>rozszerza</strong>.</li>
+<li>Nośniki większościowe nie mogą przejść; płynie tylko bardzo mały <strong>prąd wsteczny (nasycenia) $I_0$</strong> nośników mniejszościowych (nA–µA), prawie niezależny od napięcia. W diodach krzemowych dominuje prąd generacyjny.</li>
+<li>Po przekroczeniu napięcia przebicia prąd gwałtownie rośnie (przebicie Zenera lub lawinowe).</li>
+</ul>
+<p><strong>Polaryzacja w kierunku przewodzenia</strong> (rys. 2.2b): „+” do <strong>p</strong> (anody), „−” do <strong>n</strong> (katody).</p>
+<ul>
+<li>Pole zewnętrzne osłabia pole bariery – bariera się <strong>obniża</strong>, obszar zubożony się zwęża.</li>
+<li>Nośniki większościowe swobodnie przechodzą przez złącze; prąd rośnie wykładniczo z napięciem.</li>
+<li>Gdy $U_D &gt; U_J$ bariera praktycznie znika i prąd rośnie gwałtownie przy niewielkim wzroście napięcia. Dla diody krzemowej przyjmuje się napięcie przewodzenia ok. <strong>0,7 V</strong>.</li>
+</ul>
+<figure><a href="img/r2_2.svg" target="_blank" rel="noopener"><img src="img/r2_2.svg" alt="Rys. 2.2. Polaryzacja złącza p-n: (a) zaporowa – obszar zubożony szerszy, (b) w kierunku przewodzenia – obszar zubożony węższy" loading="lazy"></a><figcaption>Rys. 2.2. Polaryzacja złącza p-n: (a) zaporowa – obszar zubożony szerszy, (b) w kierunku przewodzenia – obszar zubożony węższy</figcaption></figure>
+<p>Wniosek: złącze p-n przewodzi prąd praktycznie tylko w jednym kierunku (od anody do katody) – na tym polega działanie diody.</p>
+<h2 id="p6">Pytanie 6. Charakterystyka prądowo-napięciowa diody</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować charakterystykę prądowo-napięciową diody półprzewodnikowej (złącze p-n). Podać równanie tej charakterystyki razem z opisem użytych oznaczeń.</p>
+</blockquote>
+<figure><a href="img/r2_3.svg" target="_blank" rel="noopener"><img src="img/r2_3.svg" alt="Rys. 2.3. Charakterystyka prądowo-napięciowa diody krzemowej (skale osi dla obu kierunków są różne)" loading="lazy"></a><figcaption>Rys. 2.3. Charakterystyka prądowo-napięciowa diody krzemowej (skale osi dla obu kierunków są różne)</figcaption></figure>
+<p><strong>Przebieg charakterystyki:</strong></p>
+<ul>
+<li><strong>kierunek przewodzenia</strong> ($U &gt; 0$): prąd jest pomijalny do ok. 0,5 V, potem rośnie bardzo stromo; dla Si napięcie przewodzenia ≈ 0,7 V jest prawie niezależne od prądu,</li>
+<li><strong>kierunek zaporowy</strong> ($U &lt; 0$): płynie znikomy prąd $-I_0$ (nA–µA),</li>
+<li><strong>przebicie</strong>: po przekroczeniu napięcia przebicia $U_{BR}$ prąd wsteczny gwałtownie rośnie.</li>
+</ul>
+<p><strong>Równanie Shockleya:</strong></p>
+<p>$$I = I_0\left[\exp\!\left(\frac{eU}{nkT}\right) - 1\right] = I_0\left[\exp\!\left(\frac{U}{nU_T}\right) - 1\right], \qquad U_T = \frac{kT}{e}$$</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Znaczenie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$I$</td>
+<td>prąd płynący przez diodę [A]</td>
+</tr>
+<tr>
+<td>$U$</td>
+<td>napięcie na złączu (anoda względem katody) [V]</td>
+</tr>
+<tr>
+<td>$I_0$</td>
+<td>prąd nasycenia (wsteczny), dla Si rzędu pA–nA</td>
+</tr>
+<tr>
+<td>$e$</td>
+<td>ładunek elektronu, $1{,}602\cdot10^{-19}$ C</td>
+</tr>
+<tr>
+<td>$k$</td>
+<td>stała Boltzmanna, $1{,}381\cdot10^{-23}$ J/K</td>
+</tr>
+<tr>
+<td>$T$</td>
+<td>temperatura złącza w kelwinach</td>
+</tr>
+<tr>
+<td>$n$</td>
+<td>współczynnik idealności (jakości), od 1 do 2; $n = 1$ – dioda idealna</td>
+</tr>
+<tr>
+<td>$U_T$</td>
+<td>potencjał termiczny, ok. 25,9 mV w 300 K</td>
+</tr>
+</tbody>
+</table></div>
+<p>Przybliżenia: dla $U \gg U_T$ jest $I \approx I_0 \exp\left(U/nU_T\right)$; dla $U \ll -U_T$ jest $I \approx -I_0$. Równanie nie opisuje obszaru przebicia. Ze wzrostem temperatury o 10 K napięcie przewodzenia diody Si maleje o ok. 20 mV, a $I_0$ rośnie prawie dwukrotnie.</p>
+<h2 id="p7">Pytanie 7. Prostownik z kondensatorem filtrującym</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować schemat układu prostownika (jedno- albo dwupołówkowego) razem z kondensatorem pełniącym rolę prostego filtra dolnoprzepustowego. Jaki kształt przebiegu otrzymany na wyjściu tego układu zakładając, że na wejście doprowadzono przebieg sinusoidalnie zmienny i wyjście jest obciążone odbiornikiem typu rezystancyjnego?</p>
+</blockquote>
+<figure><a href="img/r2_4.svg" target="_blank" rel="noopener"><img src="img/r2_4.svg" alt="Rys. 2.4. (a) Prostownik jednopołówkowy z filtrem C; (b) prostownik dwupołówkowy – mostek Graetza z filtrem C" loading="lazy"></a><figcaption>Rys. 2.4. (a) Prostownik jednopołówkowy z filtrem C; (b) prostownik dwupołówkowy – mostek Graetza z filtrem C</figcaption></figure>
+<p><strong>Układ jednopołówkowy (rys. 2.4a).</strong> Źródło napięcia sinusoidalnego $u_{we}(t) = U_m \sin \omega t$ (zwykle uzwojenie wtórne transformatora), szeregowo dioda D, na wyjściu kondensator $C$ równolegle z odbiornikiem $R_0$.</p>
+<p><strong>Układ dwupołówkowy – mostek Graetza (rys. 2.4b).</strong> Cztery diody; w każdym półokresie przewodzą dwie diody leżące naprzeciw siebie, więc prąd przez odbiornik płynie zawsze w tym samym kierunku.</p>
+<p><strong>Kształt napięcia wyjściowego (rys. 2.5).</strong> Bez kondensatora na wyjściu są same dodatnie połówki sinusoidy (jednopołówkowy) albo „moduł” sinusoidy (dwupołówkowy). Z kondensatorem:</p>
+<ol>
+<li>Po włączeniu zasilania kondensator ładuje się do napięcia szczytowego $U_m - U_D$ (w mostku $U_m - 2U_D$; $U_D \approx 0{,}7$ V).</li>
+<li>Po szczycie napięcie wejściowe spada poniżej napięcia na $C$, dioda przestaje przewodzić, a kondensator <strong>rozładowuje się przez $R_0$</strong> wykładniczo (przy $R_0C \gg T$ prawie liniowo).</li>
+<li>Przy następnym szczycie (po czasie $T$ dla jednopołówkowego, $T/2$ dla dwupołówkowego) dioda na krótko przewodzi i <strong>doładowuje</strong> kondensator do wartości szczytowej.</li>
+</ol>
+<figure><a href="img/r2_5.svg" target="_blank" rel="noopener"><img src="img/r2_5.svg" alt="Rys. 2.5. Napięcie wyjściowe prostownika z filtrem C (linia ciągła) na tle napięcia wejściowego (linia przerywana)" loading="lazy"></a><figcaption>Rys. 2.5. Napięcie wyjściowe prostownika z filtrem C (linia ciągła) na tle napięcia wejściowego (linia przerywana)</figcaption></figure>
+<p>Na wyjściu otrzymujemy więc <strong>napięcie stałe $u_{Const}$ z nałożonymi tętnieniami $u_T(t)$</strong> o kształcie zbliżonym do piłokształtnego. Amplituda międzyszczytowa tętnień w przybliżeniu:</p>
+<p>$$\Delta U \approx \frac{U_m}{f R_0 C}\ \text{(jednopołówkowy)}, \qquad \Delta U \approx \frac{U_m}{2 f R_0 C}\ \text{(dwupołówkowy)}$$</p>
+<ul>
+<li>Im mniejsze $R_0$ (większy prąd odbiornika), tym szybciej rozładowuje się $C$: składowa stała maleje, a tętnienia rosną.</li>
+<li>Prostownik dwupołówkowy przy tej samej stałej czasowej $R_0C$ daje ok. dwukrotnie mniejsze tętnienia i większą składową stałą.</li>
+</ul>
+<h2 id="p8">Pytanie 8. Dioda Zenera i prosty stabilizator napięcia</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować charakterystykę prądowo-napięciową diody Zenera. W jakim prostym układzie można wykorzystać diodę Zenera jako stabilizator napięcia?</p>
+</blockquote>
+<figure><a href="img/r2_6.svg" target="_blank" rel="noopener"><img src="img/r2_6.svg" alt="Rys. 2.6. Charakterystyka prądowo-napięciowa diody Zenera" loading="lazy"></a><figcaption>Rys. 2.6. Charakterystyka prądowo-napięciowa diody Zenera</figcaption></figure>
+<p><strong>Charakterystyka (rys. 2.6).</strong></p>
+<ul>
+<li>W kierunku przewodzenia dioda Zenera zachowuje się jak zwykła dioda (ok. 0,7 V).</li>
+<li>W kierunku zaporowym prąd jest znikomy aż do <strong>napięcia Zenera $U_Z$</strong>. Po jego przekroczeniu prąd gwałtownie rośnie przy prawie stałym napięciu – prawie pionowy odcinek charakterystyki. Na nim dioda pracuje jako stabilizator.</li>
+<li>Dioda nie ulega zniszczeniu, jeśli prąd mieści się w zakresie $I_{Z\,min} \dots I_{Z\,max}$, gdzie $I_{Z\,max}$ wynika z dopuszczalnej mocy rozpraszania $P_{max} = U_Z I_{Z\,max}$.</li>
+<li>Diody Zenera produkuje się na napięcia ok. 1,5–24 V. Do ok. 5 V działa zjawisko Zenera (silne domieszkowanie), powyżej ok. 7 V przebicie lawinowe, w zakresie 5–7 V oba zjawiska.</li>
+</ul>
+<p><strong>Stabilizator parametryczny (rys. 2.7).</strong> Rezystor szeregowy $R$ między napięciem wejściowym $U_{WE}$ a wyjściem; dioda Zenera włączona <strong>zaporowo</strong> (katoda do wyjścia, anoda do masy); odbiornik $R_L$ równolegle do diody.</p>
+<figure><a href="img/r2_7.svg" target="_blank" rel="noopener"><img src="img/r2_7.svg" alt="Rys. 2.7. Stabilizator napięcia z diodą Zenera" loading="lazy"></a><figcaption>Rys. 2.7. Stabilizator napięcia z diodą Zenera</figcaption></figure>
+<p>Z II prawa Kirchhoffa i prawa Ohma: $U_{WE} = IR + U_Z$, a z I prawa Kirchhoffa: $I = I_Z + I_L$. Stąd</p>
+<p>$$U_{WY} \approx U_Z, \qquad R = \frac{U_{WE} - U_Z}{I_Z + I_L}, \qquad I_{Z\,min} &lt; I_Z &lt; I_{Z\,max}, \qquad U_{WE} &gt; U_Z$$</p>
+<p><strong>Działanie.</strong> Gdy $U_{WE}$ rośnie albo prąd odbiornika maleje, rośnie prąd diody $I_Z$, a nadwyżka napięcia odkłada się na rezystorze $R$. Napięcie na diodzie (czyli na wyjściu) zmienia się przy tym bardzo mało. Dioda Zenera jest też często źródłem napięcia odniesienia.</p></section>
+<section class="topic" id="sec-t3"><h1 id="t3">Temat 3. Tranzystory bipolarne i unipolarne</h1>
+<h2 id="p9">Pytanie 9. Zasada działania BJT, charakterystyka przejściowa, symbole</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Opisać zasadę działania tranzystora bipolarnego (BJT) razem z rysunkiem jego struktury, narysować jego charakterystykę przejściową (tzn. prąd kolektora w funkcji prądu bazy) oraz podać symbole graficzne tranzystorów bipolarnych NPN i PNP.</p>
+</blockquote>
+<p><strong>Budowa.</strong> Tranzystor bipolarny to trzy warstwy półprzewodnika <strong>n-p-n</strong> albo <strong>p-n-p</strong> z wyprowadzeniami: emiter E, baza B, kolektor C. Tworzą one dwa złącza p-n: baza-emiter i baza-kolektor. Nazwa „bipolarny” – prąd płynie przez oba typy półprzewodnika (n i p).</p>
+<ul>
+<li><strong>Emiter</strong> – najsilniej domieszkowany,</li>
+<li><strong>Baza</strong> – bardzo cienka i słabo domieszkowana,</li>
+<li><strong>Kolektor</strong> – ma największą powierzchnię.</li>
+</ul>
+<figure><a href="img/r3_1.svg" target="_blank" rel="noopener"><img src="img/r3_1.svg" alt="Rys. 3.1. (a) Struktura tranzystora npn spolaryzowanego do pracy aktywnej; (b) symbole graficzne tranzystorów NPN i PNP" loading="lazy"></a><figcaption>Rys. 3.1. (a) Struktura tranzystora npn spolaryzowanego do pracy aktywnej; (b) symbole graficzne tranzystorów NPN i PNP</figcaption></figure>
+<p><strong>Zasada działania (npn, praca w układzie wzmacniającym).</strong> Złącze <strong>B-E spolaryzowane w kierunku przewodzenia</strong> (ok. 0,7 V), złącze <strong>B-C zaporowo</strong> (np. $U_{CE} = 5$ V).</p>
+<ol>
+<li>Bez prądu bazy złącze B-C jest zatkane – prąd kolektor-emiter nie płynie.</li>
+<li>Gdy złącze B-E zacznie przewodzić, emiter <strong>wstrzykuje elektrony</strong> do bazy.</li>
+<li>Baza jest cienka, więc większość elektronów przechodzi przez nią bez rekombinacji, dociera do złącza kolektorowego i jest przez jego pole <strong>„wsysana” do kolektora</strong>.</li>
+<li>Tylko mała część elektronów rekombinuje z dziurami w bazie – stąd mały prąd bazy $I_B$.</li>
+</ol>
+<p>Wywołując przepływ niewielkiego prądu baza-emiter, wywołujemy przepływ dużego prądu kolektor-emiter. Tranzystor wzmacnia sygnał kosztem energii źródła zasilania. W tranzystorze pnp zasada jest ta sama, ale polaryzacje napięć i kierunki prądów są odwrócone.</p>
+<p>$$\beta = h_{FE} = \frac{I_C}{I_B}, \qquad I_E = I_C + I_B = (\beta + 1)\,I_B \approx I_C$$</p>
+<p>Typowo $\beta$ = 50, 100, 200.</p>
+<p><strong>Charakterystyka przejściowa $I_C = f(I_B)$</strong> przy stałym $U_{CE}$ (rys. 3.2) to w przybliżeniu prosta przechodząca przez początek układu, o nachyleniu $\beta$. Przy dużych prądach bazy zakrzywia się i spłaszcza, gdy tranzystor wchodzi w nasycenie (prąd kolektora ogranicza obwód zewnętrzny).</p>
+<figure><a href="img/r3_2.svg" target="_blank" rel="noopener"><img src="img/r3_2.svg" alt="Rys. 3.2. Charakterystyka przejściowa tranzystora bipolarnego I_C = f(I_B)" loading="lazy"></a><figcaption>Rys. 3.2. Charakterystyka przejściowa tranzystora bipolarnego I_C = f(I_B)</figcaption></figure>
+<p><strong>Symbole (rys. 3.1b).</strong> Strzałka jest zawsze na <strong>emiterze</strong> i pokazuje kierunek prądu emitera:</p>
+<ul>
+<li><strong>NPN</strong> – strzałka skierowana <strong>od bazy na zewnątrz</strong> (prąd wypływa z emitera),</li>
+<li><strong>PNP</strong> – strzałka skierowana <strong>do bazy</strong> (prąd wpływa do emitera).</li>
+</ul>
+<h2 id="p10">Pytanie 10. Trzy stany pracy BJT na charakterystyce wyjściowej</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Opisać 3 stany pracy tranzystora bipolarnego (BJT) z wykorzystaniem charakterystyki wyjściowej (tzn. prąd kolektora w funkcji napięcia kolektor-emiter) i zaznaczeniem na niej tych 3-ech obszarów pracy.</p>
+</blockquote>
+<p>Charakterystyki wyjściowe $I_C = f(U_{CE})$ rysuje się jako rodzinę krzywych dla kilku wartości prądu bazy $I_B$ (rys. 3.3). Każda krzywa najpierw rośnie stromo, a potem jest prawie pozioma.</p>
+<figure><a href="img/r3_3.svg" target="_blank" rel="noopener"><img src="img/r3_3.svg" alt="Rys. 3.3. Charakterystyki wyjściowe BJT z zaznaczonymi obszarami: nasycenia, aktywnym i zatkania" loading="lazy"></a><figcaption>Rys. 3.3. Charakterystyki wyjściowe BJT z zaznaczonymi obszarami: nasycenia, aktywnym i zatkania</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stan pracy</th>
+<th>Złącze B-E</th>
+<th>Złącze B-C</th>
+<th>Gdzie na wykresie</th>
+<th>Właściwości</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zatkanie</strong> (odcięcie)</td>
+<td>zaporowo</td>
+<td>zaporowo</td>
+<td>wąski pas przy osi $U_{CE}$, pod krzywą $I_B = 0$</td>
+<td>$I_B \approx 0$; prąd kolektora $I_{CE0}$ znikomy; brak rozpraszania mocy ($P = UI \approx 0$); „otwarty łącznik”</td>
+</tr>
+<tr>
+<td><strong>Aktywny</strong> (liniowy)</td>
+<td>przewodzenia ($U_{BE} \approx 0{,}7$ V)</td>
+<td>zaporowo</td>
+<td>prawie poziome odcinki krzywych</td>
+<td>$I_C = \beta I_B$, prawie niezależny od $U_{CE}$; praca wzmacniająca</td>
+</tr>
+<tr>
+<td><strong>Nasycenie</strong></td>
+<td>przewodzenia</td>
+<td>przewodzenia</td>
+<td>stromy odcinek przy osi $I_C$</td>
+<td>$U_{CE}$ minimalne, ok. 0,3 V; $I_C$ maksymalny, zależy od obwodu zewnętrznego; wzrost $I_B$ nie zwiększa $I_C$; „zamknięty łącznik”</td>
+</tr>
+</tbody>
+</table></div>
+<p>Obszar dozwolonej pracy ogranicza też hiperbola mocy maksymalnej $P_{D(max)} = U_{CE}I_C$ oraz wartości $U_{CE(max)}$ i $I_{C(max)}$. Jako przełącznik tranzystor pracuje na przemian w stanie zatkania i nasycenia; jako wzmacniacz – w stanie aktywnym.</p>
+<h2 id="p11">Pytanie 11. Trzy układy pracy BJT</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować schematy trzech układów pracy tranzystora bipolarnego (BJT), tzn. układów różniących się sposobem wprowadzania i wyprowadzania sygnału z tranzystora. Jakie cechy charakterystyczne mają poszczególne układy?</p>
+</blockquote>
+<p>Tranzystor ma trzy elektrody, więc można go włączyć na trzy sposoby. Nazwa układu mówi, która elektroda jest wspólna dla obwodu wejściowego i wyjściowego.</p>
+<figure><a href="img/r3_4.svg" target="_blank" rel="noopener"><img src="img/r3_4.svg" alt="Rys. 3.4. Układy pracy tranzystora: (a) wspólny emiter, (b) wspólna baza, (c) wspólny kolektor" loading="lazy"></a><figcaption>Rys. 3.4. Układy pracy tranzystora: (a) wspólny emiter, (b) wspólna baza, (c) wspólny kolektor</figcaption></figure>
+<ul>
+<li><strong>Wspólny emiter (WE, OE):</strong> wejście na bazę, wyjście z kolektora (rezystor $R_C$ do $+U_{CC}$), emiter do masy.</li>
+<li><strong>Wspólna baza (WB, OB):</strong> wejście na emiter, wyjście z kolektora, baza do masy.</li>
+<li><strong>Wspólny kolektor (WC, OC) – wtórnik emiterowy:</strong> wejście na bazę, wyjście z emitera (rezystor $R_E$ do masy), kolektor do $+U_{CC}$.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Cecha</th>
+<th>WE</th>
+<th>WB</th>
+<th>WC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wzmocnienie prądowe</td>
+<td>duże ($\approx\beta$)</td>
+<td>bliskie 1</td>
+<td>duże ($\approx\beta+1$)</td>
+</tr>
+<tr>
+<td>Wzmocnienie napięciowe</td>
+<td>duże</td>
+<td>duże</td>
+<td>ok. 1</td>
+</tr>
+<tr>
+<td>Wzmocnienie mocy</td>
+<td>duże</td>
+<td>średnie</td>
+<td>średnie</td>
+</tr>
+<tr>
+<td>Rezystancja wejściowa</td>
+<td>niska</td>
+<td>bardzo mała</td>
+<td>duża</td>
+</tr>
+<tr>
+<td>Rezystancja wyjściowa</td>
+<td>duża</td>
+<td>bardzo duża</td>
+<td>bardzo mała</td>
+</tr>
+<tr>
+<td>Faza wyjścia względem wejścia</td>
+<td><strong>odwrócona</strong> (180°)</td>
+<td>zgodna</td>
+<td>zgodna</td>
+</tr>
+<tr>
+<td>Typowe zastosowanie</td>
+<td>najczęściej spotykany, wzmacniacze</td>
+<td>bardzo duże częstotliwości graniczne</td>
+<td>bufor, wzmacniacze m.cz., końcówki mocy</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="p12">Pytanie 12. Tranzystor JFET</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Opisać zasadę działania tranzystora JFET razem z rysunkiem jego struktury oraz narysować rodzinę jego charakterystyk wyjściowych przy różnych napięciach bramki z oznaczeniem obszaru wzmocnienia i obszaru nasycenia.</p>
+</blockquote>
+<p><strong>Budowa (rys. 3.5).</strong> JFET z kanałem typu n to pasek półprzewodnika <strong>n (kanał)</strong> z wyprowadzeniami na końcach: <strong>źródło S</strong> (odpowiednik emitera) i <strong>dren D</strong> (odpowiednik kolektora). Wzdłuż kanału leżą obszary typu <strong>p</strong>, połączone ze sobą i wyprowadzone jako <strong>bramka G</strong>. Prąd płynie tylko przez jeden typ półprzewodnika – stąd nazwa „unipolarny”.</p>
+<figure><a href="img/r3_5.svg" target="_blank" rel="noopener"><img src="img/r3_5.svg" alt="Rys. 3.5. (a) Struktura JFET z kanałem n i zwężenie kanału przy drenie; (b) symbol JFET z kanałem n" loading="lazy"></a><figcaption>Rys. 3.5. (a) Struktura JFET z kanałem n i zwężenie kanału przy drenie; (b) symbol JFET z kanałem n</figcaption></figure>
+<p><strong>Zasada działania.</strong></p>
+<ol>
+<li>Przy $U_{GS} = 0$ (bramka zwarta ze źródłem) kanał przewodzi – po przyłożeniu $U_{DS}$ płynie prąd drenu $I_D$.</li>
+<li>Ujemne napięcie $U_{GS}$ polaryzuje złącze p-n bramka-kanał <strong>zaporowo</strong>. Obszar zubożony się poszerza, kanał zwęża, jego rezystancja rośnie – $I_D$ maleje. Im większe $|U_{GS}|$, tym węższy kanał.</li>
+<li>Gdy $U_{GS}$ osiągnie <strong>napięcie odcięcia $U_P$</strong> (zwykle kilka V), kanał się zamyka i $I_D$ nie płynie (rezystancja rzędu GΩ).</li>
+<li>Bramka pobiera znikomy prąd – sterowanie jest <strong>napięciowe</strong>, a rezystancja wejściowa bardzo duża.</li>
+<li>Wzdłuż kanału odkładają się spadki napięcia, więc <strong>przy drenie kanał jest węższy</strong> niż przy źródle. Przy <strong>napięciu zaciskowym</strong> $U_{DS\,sat} = U_{GS} - U_P$ kanał przy drenie się zaciska. Prąd nie zanika (jego spadek otworzyłby kanał), tylko ustala się na stałym poziomie – <strong>prąd nasycenia</strong>.</li>
+</ol>
+<p><strong>Rodzina charakterystyk wyjściowych</strong> $I_D = f(U_{DS})$ dla $U_{GS0} = 0 &gt; U_{GS1} &gt; U_{GS2} &gt; \dots$ (rys. 3.6). Przerywana linia $U_{DS\,sat} = U_{GS} - U_P$ dzieli wykres na dwa obszary:</p>
+<ul>
+<li><strong>obszar wzmocnienia</strong> (na wykładzie, slajd 3-25: „Obszar wzmocnienia”, ang. <em>linear region</em>) – na lewo od linii przerywanej: $I_D$ rośnie prawie liniowo z $U_{DS}$, nachylenie zależy od $U_{GS}$ (tranzystor działa jak rezystor sterowany napięciem),</li>
+<li><strong>obszar nasycenia</strong> (<em>saturation region</em>) – na prawo od linii: $I_D$ prawie nie zależy od $U_{DS}$, tylko od $U_{GS}$.</li>
+</ul>
+<p>Im bardziej ujemne $U_{GS}$, tym niżej leży krzywa i tym wcześniej zaciska się kanał. Dla $U_{GS} \le U_P$ kanał jest zamknięty (<em>channel off</em>) – krzywa leży na osi $U_{DS}$.</p>
+<figure><a href="img/r3_6.svg" target="_blank" rel="noopener"><img src="img/r3_6.svg" alt="Rys. 3.6. Rodzina charakterystyk wyjściowych JFET z kanałem n" loading="lazy"></a><figcaption>Rys. 3.6. Rodzina charakterystyk wyjściowych JFET z kanałem n</figcaption></figure></section>
+<section class="topic" id="sec-t4"><h1 id="t4">Temat 4. Prąd przemienny, układy RLC, filtry pasywne</h1>
+<p><strong>Przypomnienie (potrzebne do pytań 13–15).</strong> Dla przebiegów sinusoidalnych stosujemy liczby zespolone: $u = U e^{j\omega t}$, $\omega = 2\pi f$, $j^2 = -1$. Prawo Ohma ma postać $\underline{U} = \underline{Z}\,\underline{I}$, gdzie impedancja $\underline{Z} = R + jX$, a jej moduł (zawada) $|Z| = \sqrt{R^2 + X^2}$.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Impedancja</th>
+<th>Reaktancja</th>
+<th>Faza napięcia względem prądu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rezystor</td>
+<td>$R$</td>
+<td>0</td>
+<td>zgodna</td>
+</tr>
+<tr>
+<td>Cewka</td>
+<td>$j\omega L$</td>
+<td>$X_L = 2\pi f L$</td>
+<td>wyprzedza o $\pi/2$</td>
+</tr>
+<tr>
+<td>Kondensator</td>
+<td>$\dfrac{1}{j\omega C} = -\dfrac{j}{\omega C}$</td>
+<td>$X_C = -\dfrac{1}{2\pi f C}$</td>
+<td>opóźnia się o $\pi/2$</td>
+</tr>
+</tbody>
+</table></div>
+<p>Impedancje połączone szeregowo się sumują: $\underline{Z} = \underline{Z}_1 + \underline{Z}_2 + \dots$</p>
+<h2 id="p13">Pytanie 13. Szeregowy obwód RLC i częstotliwość rezonansowa</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować schemat szeregowego obwodu RLC. Zapisać zespoloną impedancję tego obwodu i znaleźć częstotliwość rezonansową $f_0$, przy której natężenie prądu płynącego przez każdy z elementów R, L i C jest maksymalne.</p>
+</blockquote>
+<figure><a href="img/r4_1.svg" target="_blank" rel="noopener"><img src="img/r4_1.svg" alt="Rys. 4.1. (a) Szeregowy obwód RLC zasilany ze źródła sinusoidalnego; (b) prąd w funkcji częstotliwości (krzywa rezonansowa)" loading="lazy"></a><figcaption>Rys. 4.1. (a) Szeregowy obwód RLC zasilany ze źródła sinusoidalnego; (b) prąd w funkcji częstotliwości (krzywa rezonansowa)</figcaption></figure>
+<p><strong>Impedancja.</strong> Elementy są połączone szeregowo, więc ich impedancje się sumują:</p>
+<p>$$\underline{Z}(\omega) = R + j\omega L + \frac{1}{j\omega C} = R + j\underbrace{\left(\omega L - \frac{1}{\omega C}\right)}_{X(\omega)}$$</p>
+<p>$$|Z(\omega)| = \sqrt{R^2 + \left(\omega L - \frac{1}{\omega C}\right)^2}$$</p>
+<p>Część rzeczywista jest stała, a reaktancja $X(\omega)$ zależy od częstotliwości.</p>
+<p><strong>Prąd.</strong> W obwodzie szeregowym przez R, L i C płynie <strong>ten sam prąd</strong>:</p>
+<p>$$I = \frac{U_S}{|Z(\omega)|} = \frac{U_S}{\sqrt{R^2 + \left(\omega L - \frac{1}{\omega C}\right)^2}}$$</p>
+<p>Prąd jest <strong>maksymalny, gdy moduł impedancji jest minimalny</strong>, czyli gdy reaktancja się zeruje – reaktancje cewki i kondensatora są równe co do modułu i przeciwnych znaków:</p>
+<p>$$X(\omega_0) = \omega_0 L - \frac{1}{\omega_0 C} = 0 \quad\Rightarrow\quad \omega_0 = \frac{1}{\sqrt{LC}}, \qquad \boxed{f_0 = \frac{1}{2\pi\sqrt{LC}}}$$</p>
+<p>W rezonansie $\underline{Z}_0 = R$ (obwód zachowuje się jak sam rezystor), a prąd osiąga maksimum $I_0 = U_S / R$.</p>
+<p><strong>Uzupełnienie.</strong> Poniżej $f_0$ dominuje reaktancja kondensatora (większość napięcia na C), powyżej $f_0$ – cewki. Dobroć obwodu $Q = \dfrac{U_L}{U_S} = \dfrac{\omega_0 L}{R} = \dfrac{1}{R}\sqrt{\dfrac{L}{C}}$; im większe $Q$, tym węższa i wyższa krzywa rezonansowa.</p>
+<h2 id="p14">Pytanie 14. Filtr dolnoprzepustowy RC</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować schemat najprostszego filtra dolnoprzepustowego RC, tzn. filtra złożonego z jednego kondensatora i jednego rezystora. Znaleźć stosunek napięcia na wyjściu filtra $U_{WY}$ do napięcia wejściowego $U_{WE}$ w funkcji częstotliwości, przy założeniu, że wyjście filtra jest obciążone odbiornikiem o bardzo dużej impedancji. Znaleźć częstotliwość graniczną $f_0$, przy której $U_{WY}/U_{WE} = 1/\sqrt{2}$.</p>
+</blockquote>
+<figure><a href="img/r4_2.svg" target="_blank" rel="noopener"><img src="img/r4_2.svg" alt="Rys. 4.2. (a) Filtr dolnoprzepustowy RC; (b) charakterystyka amplitudowa |U_WY/U_WE| (oś f w skali logarytmicznej)" loading="lazy"></a><figcaption>Rys. 4.2. (a) Filtr dolnoprzepustowy RC; (b) charakterystyka amplitudowa |U_WY/U_WE| (oś f w skali logarytmicznej)</figcaption></figure>
+<p><strong>Schemat.</strong> Rezystor $R$ szeregowo między wejściem a wyjściem, kondensator $C$ równolegle do wyjścia (do masy). Napięcie wyjściowe zbieramy z kondensatora.</p>
+<p><strong>Wyprowadzenie.</strong> Odbiornik ma bardzo dużą impedancję, więc $I_{WY} \approx 0$ i przez R i C płynie <strong>ten sam prąd</strong> $I_{WE}$ – układ jest dzielnikiem napięcia:</p>
+<p>$$\frac{U_{WY}}{U_{WE}} = \frac{-\dfrac{j}{2\pi f C}\,I_{WE}}{\left(R - \dfrac{j}{2\pi f C}\right) I_{WE}} = \frac{1}{1 + j\,2\pi f RC}$$</p>
+<p>$$\left|\frac{U_{WY}}{U_{WE}}\right| = \frac{1}{\sqrt{1 + (2\pi f RC)^2}}$$</p>
+<p>Dla $f \to 0$ stosunek dąży do 1 (napięcie stałe przechodzi bez tłumienia), dla $f \to \infty$ dąży do 0.</p>
+<p><strong>Częstotliwość graniczna.</strong></p>
+<p>$$\frac{1}{\sqrt{1 + (2\pi f_0 RC)^2}} = \frac{1}{\sqrt{2}} \;\Rightarrow\; (2\pi f_0 RC)^2 = 1 \;\Rightarrow\; \boxed{f_0 = \frac{1}{2\pi RC}}$$</p>
+<p>Odpowiada to tłumieniu $k = -20\lg\left(1/\sqrt{2}\right) \approx 3{,}01$ dB. Przesunięcie fazy przy $f_0$ wynosi $-45°$. Powyżej $f_0$ tłumienie rośnie o 20 dB na dekadę.</p>
+<h2 id="p15">Pytanie 15. Filtr górnoprzepustowy RC</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować schemat najprostszego filtra górnoprzepustowego RC (jeden kondensator i jeden rezystor). Znaleźć stosunek $U_{WY}/U_{WE}$ w funkcji częstotliwości przy wyjściu obciążonym bardzo dużą impedancją. Znaleźć częstotliwość graniczną $f_0$, przy której $U_{WY}/U_{WE} = 1/\sqrt{2}$.</p>
+</blockquote>
+<figure><a href="img/r4_3.svg" target="_blank" rel="noopener"><img src="img/r4_3.svg" alt="Rys. 4.3. (a) Filtr górnoprzepustowy RC; (b) charakterystyka amplitudowa |U_WY/U_WE|" loading="lazy"></a><figcaption>Rys. 4.3. (a) Filtr górnoprzepustowy RC; (b) charakterystyka amplitudowa |U_WY/U_WE|</figcaption></figure>
+<p><strong>Schemat.</strong> Kondensator $C$ szeregowo między wejściem a wyjściem, rezystor $R$ równolegle do wyjścia (do masy). Napięcie wyjściowe zbieramy z rezystora. (To filtr dolnoprzepustowy z zamienionymi miejscami R i C.)</p>
+<p><strong>Wyprowadzenie.</strong> Jak poprzednio $I_{WY} \approx 0$, więc przez C i R płynie ten sam prąd:</p>
+<p>$$\frac{U_{WY}}{U_{WE}} = \frac{R\,I_{WE}}{\left(R - \dfrac{j}{2\pi f C}\right) I_{WE}} = \frac{1}{1 - \dfrac{j}{2\pi f RC}}$$</p>
+<p>$$\left|\frac{U_{WY}}{U_{WE}}\right| = \frac{1}{\sqrt{1 + \left(\dfrac{1}{2\pi f RC}\right)^2}}$$</p>
+<p>Dla $f \to 0$ stosunek dąży do 0 (kondensator blokuje składową stałą), dla $f \to \infty$ dąży do 1.</p>
+<p><strong>Częstotliwość graniczna.</strong></p>
+<p>$$\frac{1}{\sqrt{1 + \left(\dfrac{1}{2\pi f_0 RC}\right)^2}} = \frac{1}{\sqrt{2}} \;\Rightarrow\; \boxed{f_0 = \frac{1}{2\pi RC}}$$</p>
+<p>Wzór jest ten sam co dla filtra dolnoprzepustowego; tłumienie przy $f_0$ wynosi ok. 3 dB, przesunięcie fazy $+45°$. Zastosowania: blokowanie składowej stałej, zwrotnice głośnikowe (tony wysokie).</p></section>
+<section class="topic" id="sec-t5"><h1 id="t5">Temat 5. Wzmacniacz operacyjny w układach analogowych</h1>
+<h2 id="p16">Pytanie 16. Wzmacniacz idealny a rzeczywisty; wzmocnienie różnicowe i składowej wspólnej</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Porównać podstawowe parametry idealnego oraz rzeczywistego wzmacniacza operacyjnego. Wyjaśnić pojęcia „wzmocnienie różnicowe” oraz „wzmocnienie składowej wspólnej”.</p>
+</blockquote>
+<p>Wzmacniacz operacyjny (WO) ma dwa wejścia – <strong>odwracające (−)</strong> i <strong>nieodwracające (+)</strong> – oraz jedno wyjście; zasilany jest zwykle napięciami $+V$ i $-V$.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parametr</th>
+<th>Wzmacniacz idealny</th>
+<th>Wzmacniacz rzeczywisty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wzmocnienie napięciowe (różnicowe, otwarta pętla)</td>
+<td>$\infty$</td>
+<td>$10^5 \div 10^6$</td>
+</tr>
+<tr>
+<td>Rezystancja (impedancja) wejściowa</td>
+<td>$\infty$ (wejścia nie pobierają prądu)</td>
+<td>$10^5 \div 10^8\ \Omega$</td>
+</tr>
+<tr>
+<td>Rezystancja wyjściowa</td>
+<td>0</td>
+<td>$10 \div 100\ \Omega$</td>
+</tr>
+<tr>
+<td>Tłumienie składowej wspólnej</td>
+<td>$1:\infty$ (całkowite)</td>
+<td>$1:10^3 \div 1:10^6$ (60–120 dB)</td>
+</tr>
+<tr>
+<td>Pasmo przenoszenia</td>
+<td>od 0 Hz do $\infty$</td>
+<td>od 0 do ok. 500 MHz</td>
+</tr>
+<tr>
+<td>Napięcie wyjściowe</td>
+<td>dowolne ($0 \div \pm\infty$)</td>
+<td>ograniczone napięciami zasilania ($\pm V_{sat}$)</td>
+</tr>
+<tr>
+<td>Pobór prądu w spoczynku, szumy, napięcie niezrównoważenia</td>
+<td>brak</td>
+<td>są (np. napięcie niezrównoważenia rzędu mV, prądy wejść rzędu nA)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Inne ograniczenia rzeczywistego WO: skończona szybkość narastania napięcia wyjściowego [V/µs], dryft temperaturowy, ograniczony prąd wyjściowy.</p>
+<p><strong>Napięcie różnicowe i wspólne.</strong> Napięcia na wejściach $U_{in1}$ (wejście −) i $U_{in2}$ (wejście +) rozkładamy na:</p>
+<p>$$U_R = U_{in2} - U_{in1} \quad\text{(napięcie różnicowe)}, \qquad U_{wsp} = \tfrac12\left(U_{in2} + U_{in1}\right) \quad\text{(składowa wspólna)}$$</p>
+<p>$$U_{in1} = U_{wsp} - \tfrac12 U_R, \qquad U_{in2} = U_{wsp} + \tfrac12 U_R$$</p>
+<p>Napięcie wyjściowe rzeczywistego wzmacniacza:</p>
+<p>$$U_{out} = \beta\,U_R + \beta_{wsp}\,U_{wsp}$$</p>
+<ul>
+<li><strong>Wzmocnienie różnicowe $\beta$</strong> – ile razy wzmacniacz wzmacnia <strong>różnicę</strong> napięć między wejściami. To jest wzmocnienie użyteczne; w idealnym WO $\beta \to \infty$.</li>
+<li><strong>Wzmocnienie składowej wspólnej $\beta_{wsp}$</strong> – ile razy wzmacniacz wzmacnia napięcie <strong>wspólne dla obu wejść</strong> (to samo napięcie podane na oba wejścia, np. zakłócenie indukowane w obu przewodach). W idealnym WO $\beta_{wsp} = 0$.</li>
+<li>Miarą jakości jest <strong>współczynnik tłumienia sygnału wspólnego</strong> $\text{CMRR} = \beta / \beta_{wsp}$, zwykle w dB: $20\lg(\beta/\beta_{wsp})$, typowo 60–120 dB.</li>
+</ul>
+<h2 id="p17">Pytanie 17. Wzmacniacz nieodwracający</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować schemat układu wzmacniacza operacyjnego z pętlą ujemnego sprzężenia zwrotnego, który pracuje jako liniowy wzmacniacz nieodwracający. Wykazać, że wzmocnienie napięciowe zależy tylko od rezystorów w pętli sprzężenia zwrotnego, gdy WO jest idealny (nieskończone wzmocnienie w otwartej pętli, zerowe prądy wejść).</p>
+</blockquote>
+<figure><a href="img/r5_1.svg" target="_blank" rel="noopener"><img src="img/r5_1.svg" alt="Rys. 5.1. Wzmacniacz nieodwracający" loading="lazy"></a><figcaption>Rys. 5.1. Wzmacniacz nieodwracający</figcaption></figure>
+<p><strong>Schemat.</strong> Sygnał $U_{IN}$ na wejście <strong>+</strong>. Wyjście połączone z wejściem <strong>−</strong> przez dzielnik: $R_2$ (między wyjściem a wejściem −) i $R_1$ (między wejściem − a masą).</p>
+<p><strong>Wyprowadzenie.</strong> Niech $K$ oznacza wzmocnienie WO w otwartej pętli: $U_{OUT} = K\,(U^+ - U^-)$.</p>
+<ol>
+<li>Prąd wejścia „−” jest równy zeru, więc przez $R_2$ i $R_1$ płynie ten sam prąd $I_1 = U_{OUT}/(R_1 + R_2)$. Napięcie na wejściu odwracającym to napięcie dzielnika:
+$$U^- = I_1R_1 = \frac{R_1}{R_1 + R_2}\,U_{OUT}$$</li>
+<li>Podstawiamy do równania wzmacniacza ($U^+ = U_{IN}$):
+$$U_{OUT} = K\left(U_{IN} - \frac{R_1}{R_1+R_2}U_{OUT}\right) \;\Rightarrow\; K_t = \frac{U_{OUT}}{U_{IN}} = \frac{K}{1 + K\dfrac{R_1}{R_1+R_2}}$$</li>
+<li>Dla idealnego WO $K \to \infty$:
+$$\boxed{K_t = \frac{R_1 + R_2}{R_1} = 1 + \frac{R_2}{R_1}}$$</li>
+</ol>
+<p>Wzmocnienie zależy <strong>tylko od $R_1$ i $R_2$</strong>, a nie od parametrów samego WO. Równoważnie: przy $K \to \infty$ i skończonym $U_{OUT}$ musi być $U^+ = U^-$ („zwarcie pozorne”), więc $U_{IN} = U_{OUT}\,R_1/(R_1+R_2)$.</p>
+<p>W zapisie z wykładu: transmisja gałęzi sprzężenia $\beta = -R_1/(R_1+R_2)$ i $K_t = K/(1 - \beta K) \to -1/\beta$ dla $|\beta K| \gg 1$. Wzmocnienie jest dodatnie (brak odwrócenia fazy), $K_t \ge 1$, a rezystancja wejściowa układu jest bardzo duża (równa rezystancji wejścia WO). Przypadek szczególny $R_2 = 0$, $R_1 = \infty$ to <strong>wtórnik napięciowy</strong> ($K_t = 1$).</p>
+<h2 id="p18">Pytanie 18. Wzmacniacz odwracający</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować schemat układu WO z pętlą ujemnego sprzężenia zwrotnego, który pracuje jako liniowy wzmacniacz odwracający. Wykazać, że wzmocnienie napięciowe zależy tylko od rezystorów w pętli sprzężenia zwrotnego (WO idealny).</p>
+</blockquote>
+<figure><a href="img/r5_2.svg" target="_blank" rel="noopener"><img src="img/r5_2.svg" alt="Rys. 5.2. Wzmacniacz odwracający" loading="lazy"></a><figcaption>Rys. 5.2. Wzmacniacz odwracający</figcaption></figure>
+<p><strong>Schemat.</strong> Wejście <strong>+</strong> do masy. Sygnał $U_{IN}$ przez rezystor $R_1$ do wejścia <strong>−</strong>. Rezystor $R_2$ między wyjściem a wejściem <strong>−</strong> (ujemne sprzężenie zwrotne).</p>
+<p><strong>Wyprowadzenie (WO idealny).</strong></p>
+<ol>
+<li>Wejście + jest na potencjale masy, a przy $K \to \infty$ napięcie różnicowe musi być równe zeru, więc $U^- \approx 0$ – <strong>masa pozorna</strong>.</li>
+<li>Prąd wejścia „−” jest równy zeru, więc z I prawa Kirchhoffa dla węzła na wejściu odwracającym:
+$$I_1 + I_2 = 0, \qquad I_1 = \frac{U_{IN} - 0}{R_1}, \qquad I_2 = \frac{U_{OUT} - 0}{R_2}$$</li>
+<li>Stąd:
+$$\frac{U_{IN}}{R_1} + \frac{U_{OUT}}{R_2} = 0 \;\Rightarrow\; \boxed{K_t = \frac{U_{OUT}}{U_{IN}} = -\frac{R_2}{R_1}}$$</li>
+</ol>
+<p><strong>Sprawdzenie przy skończonym $K$.</strong> Z $U_{OUT} = -K\,U^-$ i równania węzła otrzymujemy $K_t = -\dfrac{R_2}{R_1}\cdot\dfrac{1}{1 + \dfrac{R_1+R_2}{K R_1}}$, co dla $K \to \infty$ daje $-R_2/R_1$.</p>
+<p>Wzmocnienie zależy <strong>tylko od $R_1$ i $R_2$</strong>. Znak minus oznacza odwrócenie fazy (znaku) sygnału. Można zarówno wzmacniać ($R_2 &gt; R_1$), jak i tłumić ($R_2 &lt; R_1$). Rezystancja wejściowa układu wynosi $R_1$. Przykład z wykładu: $R_1 = 1$ kΩ, $R_2 = 2$ kΩ daje $K_t = -2$.</p>
+<h2 id="p19">Pytanie 19. Wzmacniacz różnicowy</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować schemat układu złożonego z WO i niezbędnych rezystorów, który pracuje jako liniowy wzmacniacz różnicowy. Wykazać, jak należy dobrać wartości rezystancji, aby otrzymać układ o jednostkowym wzmocnieniu napięciowym dla obu wejść, tzn. $U_{OUT} = U_2 - U_1$ (WO idealny).</p>
+</blockquote>
+<figure><a href="img/r5_3.svg" target="_blank" rel="noopener"><img src="img/r5_3.svg" alt="Rys. 5.3. Wzmacniacz różnicowy" loading="lazy"></a><figcaption>Rys. 5.3. Wzmacniacz różnicowy</figcaption></figure>
+<p><strong>Schemat.</strong> $U_1$ przez $R_1$ do wejścia <strong>−</strong>, rezystor $R_2$ z wyjścia do wejścia <strong>−</strong>. $U_2$ przez dzielnik do wejścia <strong>+</strong>: $R_3$ szeregowo, $R_4$ z wejścia + do masy.</p>
+<p><strong>Wyprowadzenie (ogólnie).</strong></p>
+<ol>
+<li>Prąd wejścia „+” jest zerowy, więc $U^+$ to napięcie dzielnika: $\;U^+ = \dfrac{R_4}{R_3 + R_4}\,U_2$</li>
+<li>Zwarcie pozorne ($K = \infty$): $\;U^- = U^+$</li>
+<li>Prąd wejścia „−” jest zerowy, więc przez $R_1$ i $R_2$ płynie ten sam prąd $I$:
+$$\frac{U_1 - U^-}{R_1} = \frac{U^- - U_{OUT}}{R_2} \;\Rightarrow\; U_{OUT} = U^-\,\frac{R_1 + R_2}{R_1} - \frac{R_2}{R_1}U_1$$</li>
+<li>Po podstawieniu:
+$$U_{OUT} = \frac{R_4}{R_3+R_4}\cdot\frac{R_1+R_2}{R_1}\,U_2 - \frac{R_2}{R_1}\,U_1$$</li>
+</ol>
+<p><strong>Dobór rezystorów.</strong> Najczęściej (jak na wykładzie) przyjmuje się $R_3 = R_1$ i $R_4 = R_2$. Wtedy:</p>
+<p>$$U_{OUT} = \frac{R_2}{R_1}\,(U_2 - U_1)$$</p>
+<p>Wzmocnienie jednostkowe dla obu wejść wymaga:</p>
+<ul>
+<li>dla wejścia $U_1$: $\;R_2/R_1 = 1 \Rightarrow R_2 = R_1$,</li>
+<li>dla wejścia $U_2$: $\;\dfrac{R_4}{R_3+R_4}\cdot 2 = 1 \Rightarrow R_4 = R_3$.</li>
+</ul>
+<p>$$\boxed{R_1 = R_2 = R_3 = R_4 = R \;\Rightarrow\; U_{OUT} = U_2 - U_1}$$</p>
+<p>(Wystarczy $R_1 = R_2$ i $R_3 = R_4$, ale zwykle wszystkie cztery są równe.) Uwaga: rezystancje wejściowe obu wejść są różne: $R_{WE1} = R_1$ (przy $U_2 = 0$), $R_{WE2} = R_3 + R_4$.</p>
+<h2 id="p20">Pytanie 20. Układ różniczkujący</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować schemat układu ze WO pracującym jako układ różniczkujący i wykazać, jak napięcie wyjściowe $U_{OUT}$ zależy od napięcia wejściowego $U_{IN}$. Rozważyć kształt przebiegu na wyjściu, gdy na wejście podawany jest przebieg trójkątny (WO idealny).</p>
+</blockquote>
+<figure><a href="img/r5_4.svg" target="_blank" rel="noopener"><img src="img/r5_4.svg" alt="Rys. 5.4. Układ różniczkujący" loading="lazy"></a><figcaption>Rys. 5.4. Układ różniczkujący</figcaption></figure>
+<p><strong>Schemat.</strong> Jak wzmacniacz odwracający, ale zamiast $R_1$ jest <strong>kondensator $C$</strong>: $U_{IN}$ przez $C$ do wejścia <strong>−</strong>, rezystor $R$ z wyjścia do wejścia <strong>−</strong>, wejście <strong>+</strong> do masy.</p>
+<p><strong>Wyprowadzenie.</strong></p>
+<ol>
+<li>Wejście − to masa pozorna ($U^- = 0$), więc napięcie na kondensatorze to $U_{IN}$, a na rezystorze $U_{OUT}$.</li>
+<li>Prąd przez kondensator: $\;I_{IN} = C\dfrac{dU_{IN}}{dt}$; prąd przez rezystor (do węzła): $\;I_R = \dfrac{U_{OUT}}{R}$</li>
+<li>Wejście − nie pobiera prądu, więc z I prawa Kirchhoffa:
+$$0 = C\frac{dU_{IN}}{dt} + \frac{U_{OUT}}{R} \;\Rightarrow\; \boxed{U_{OUT}(t) = -RC\,\frac{dU_{IN}(t)}{dt}}$$</li>
+</ol>
+<p>Napięcie wyjściowe jest proporcjonalne do <strong>pochodnej</strong> napięcia wejściowego (ze znakiem minus).</p>
+<p><strong>Przebieg trójkątny na wejściu (rys. 5.5).</strong> Przebieg trójkątny o amplitudzie $U_m$ i okresie $T$ składa się z odcinków liniowych o stałym nachyleniu $\pm\dfrac{2U_m}{T/2} = \pm\dfrac{4U_m}{T}$. Pochodna jest więc stała na każdym odcinku:</p>
+<ul>
+<li>na zboczu <strong>narastającym</strong>: $U_{OUT} = -RC\cdot\dfrac{4U_m}{T}$ (stała wartość ujemna),</li>
+<li>na zboczu <strong>opadającym</strong>: $U_{OUT} = +RC\cdot\dfrac{4U_m}{T}$ (stała wartość dodatnia).</li>
+</ul>
+<p>Na wyjściu otrzymujemy więc <strong>przebieg prostokątny</strong> o tej samej częstotliwości, odwrócony w fazie względem nachylenia wejścia, o amplitudzie $4RCU_m f$. Zmiana znaku następuje w wierzchołkach trójkąta.</p>
+<figure><a href="img/r5_5.svg" target="_blank" rel="noopener"><img src="img/r5_5.svg" alt="Rys. 5.5. Przebieg trójkątny na wejściu i prostokątny na wyjściu układu różniczkującego" loading="lazy"></a><figcaption>Rys. 5.5. Przebieg trójkątny na wejściu i prostokątny na wyjściu układu różniczkującego</figcaption></figure>
+<p>W układach rzeczywistych napięcie wyjściowe jest ograniczone do zakresu $-V_{sat} \dots +V_{sat}$, a skończona szybkość narastania [V/µs] zaokrągla zbocza prostokąta. Dla porównania: przebieg prostokątny na wejściu daje na wyjściu impulsy szpilkowe.</p></section>
+<section class="topic" id="sec-t6"><h1 id="t6">Temat 6. Komparatory</h1>
+<p><strong>Przypomnienie.</strong> Komparator porównuje dwa napięcia i daje na wyjściu tylko stan wysoki albo niski, bez wartości pośrednich. Pracuje z otwartą pętlą (bez ujemnego sprzężenia zwrotnego):</p>
+<p>$$U_{OUT} = \begin{cases} U_{MAX} &amp; \text{dla } U^+_{IN} &gt; U^-_{IN} \\ U_{MIN} &amp; \text{dla } U^+_{IN} &lt; U^-_{IN} \end{cases}$$</p>
+<p>Porównując $U_{IN}$ z napięciem odniesienia $U_{REF}$, komparator działa jak elementarny jednobitowy przetwornik analogowo-cyfrowy.</p>
+<h2 id="p21">Pytanie 21. Problemy komparatora bez histerezy</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Wyjaśnić, jakie problemy stwarza zastosowanie komparatora bez histerezy do rzeczywistych przebiegów analogowych, które mogą podlegać zakłóceniom i zaszumieniu.</p>
+</blockquote>
+<p>Komparator bez histerezy ma <strong>jeden próg przełączania</strong> ($U_{REF}$) i ogromne wzmocnienie, więc reaguje na każde, nawet minimalne przekroczenie progu.</p>
+<ol>
+<li><strong>Wielokrotne, fałszywe przełączenia.</strong> Porównaniu podlega cały przebieg: sygnał użyteczny <strong>razem z nałożonym szumem</strong>. Gdy sygnał powoli przechodzi przez poziom $U_{REF}$, szum wielokrotnie przenosi go raz powyżej, raz poniżej progu. Wyjście zamiast jednego przełączenia wykonuje serię szybkich przełączeń (rys. 6.1).</li>
+<li><strong>Przykład – detektor przejścia przez zero.</strong> Dla zaszumionej sinusoidy małej częstotliwości układ sygnalizuje <strong>nadmiarowe przejścia przez 0 V</strong> wokół każdego rzeczywistego przejścia.</li>
+<li><strong>Wolno zmienne sygnały.</strong> Gdy $U_{IN}$ jest bliskie $U_{REF}$ i zmienia się powoli, komparator może nie zadziałać poprawnie – na wyjściu pojawiają się oscylacje i szumy, bo układ przez dłuższy czas przebywa w obszarze przejściowym.</li>
+<li><strong>Skutki.</strong> Układ cyfrowy sterowany takim wyjściem zlicza nieistniejące zdarzenia; elementy wykonawcze (np. przekaźnik grzejnika w regulatorze temperatury) są wielokrotnie włączane i wyłączane.</li>
+</ol>
+<figure><a href="img/r6_1.svg" target="_blank" rel="noopener"><img src="img/r6_1.svg" alt="Rys. 6.1. Zaszumiony sygnał na wejściu komparatora bez histerezy i wielokrotne przełączenia wyjścia" loading="lazy"></a><figcaption>Rys. 6.1. Zaszumiony sygnał na wejściu komparatora bez histerezy i wielokrotne przełączenia wyjścia</figcaption></figure>
+<p><strong>Rozwiązanie:</strong> dodatnie sprzężenie zwrotne, które wprowadza <strong>histerezę</strong> – dwa różne progi przełączania: wyższy, gdy napięcie rośnie, i niższy, gdy maleje. Szum o amplitudzie mniejszej niż szerokość histerezy $\Delta U_{IN}$ nie powoduje fałszywych przełączeń.</p>
+<h2 id="p22">Pytanie 22. Komparator z histerezą w układzie nieodwracającym</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować schemat komparatora z histerezą w układzie nieodwracającym. Wyprowadzić progowe napięcia wejściowe, przy których następuje przełączenie stanu wyjścia. Narysować charakterystykę przejściową z oznaczeniem kierunków przejść oraz progowych napięć wejściowych.</p>
+</blockquote>
+<figure><a href="img/r6_2.svg" target="_blank" rel="noopener"><img src="img/r6_2.svg" alt="Rys. 6.2. Komparator z histerezą w układzie nieodwracającym: (a) schemat, (b) charakterystyka przejściowa" loading="lazy"></a><figcaption>Rys. 6.2. Komparator z histerezą w układzie nieodwracającym: (a) schemat, (b) charakterystyka przejściowa</figcaption></figure>
+<p><strong>Schemat.</strong> $U_{IN}$ przez rezystor $R_1$ do wejścia <strong>+</strong>; rezystor $R_2$ z wyjścia do wejścia <strong>+</strong> (dodatnie sprzężenie zwrotne); napięcie odniesienia $U_{REF}$ na wejście <strong>−</strong>.</p>
+<p><strong>Wyprowadzenie.</strong> Prąd wejścia „+” pomijamy, więc przez $R_1$ i $R_2$ płynie ten sam prąd $I$:</p>
+<p>$$I = \frac{U_{OUT} - U^+}{R_2} = \frac{U^+ - U_{IN}}{R_1} \;\Rightarrow\; U^+ = \frac{R_2\,U_{IN} + R_1\,U_{OUT}}{R_1 + R_2}$$</p>
+<p>Przełączenie następuje, gdy $U^+ = U_{REF}$, czyli przy</p>
+<p>$$U_{IN} = -\frac{R_1}{R_2}\,U_{OUT} + \frac{R_1 + R_2}{R_2}\,U_{REF}$$</p>
+<p>Próg zależy od aktualnego stanu wyjścia:</p>
+<ul>
+<li>wyjście w stanie niskim $U_{OUT,MIN}$ – <strong>próg załączenia</strong> (przy rosnącym $U_{IN}$):
+$$U_{IN,H} = -\frac{R_1}{R_2}\,U_{OUT,MIN} + \frac{R_1+R_2}{R_2}\,U_{REF}$$</li>
+<li>wyjście w stanie wysokim $U_{OUT,MAX}$ – <strong>próg wyłączenia</strong> (przy malejącym $U_{IN}$):
+$$U_{IN,L} = -\frac{R_1}{R_2}\,U_{OUT,MAX} + \frac{R_1+R_2}{R_2}\,U_{REF}$$</li>
+</ul>
+<p><strong>Szerokość histerezy:</strong></p>
+<p>$$\Delta U_{IN} = U_{IN,H} - U_{IN,L} = \frac{R_1}{R_2}\left(U_{OUT,MAX} - U_{OUT,MIN}\right)$$</p>
+<p>Pętla jest wyśrodkowana wokół $\dfrac{R_1+R_2}{R_2}U_{REF}$ (po $\tfrac12\Delta U_{IN}$ w każdą stronę, jeśli $U_{OUT,MIN} = -U_{OUT,MAX}$).</p>
+<p><strong>Charakterystyka przejściowa (rys. 6.2b).</strong> Przy rosnącym $U_{IN}$ wyjście jest w stanie niskim aż do $U_{IN,H}$, wtedy przeskakuje do $U_{OUT,MAX}$ (strzałka w górę). Przy malejącym $U_{IN}$ wyjście pozostaje wysokie aż do $U_{IN,L}$, wtedy spada do $U_{OUT,MIN}$ (strzałka w dół). Pętla obiegana jest przeciwnie do ruchu wskazówek zegara; stan wyjścia jest <strong>zgodny</strong> ze znakiem zmian wejścia.</p>
+<h2 id="p23">Pytanie 23. Komparator z histerezą w układzie odwracającym</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować schemat komparatora z histerezą w układzie odwracającym. Wyprowadzić progowe napięcia wejściowe, przy których następuje przełączenie stanu wyjścia. Narysować charakterystykę przejściową z oznaczeniem kierunków przejść oraz progowych napięć wejściowych.</p>
+</blockquote>
+<figure><a href="img/r6_3.svg" target="_blank" rel="noopener"><img src="img/r6_3.svg" alt="Rys. 6.3. Komparator z histerezą w układzie odwracającym: (a) schemat, (b) charakterystyka przejściowa" loading="lazy"></a><figcaption>Rys. 6.3. Komparator z histerezą w układzie odwracającym: (a) schemat, (b) charakterystyka przejściowa</figcaption></figure>
+<p><strong>Schemat.</strong> $U_{IN}$ bezpośrednio na wejście <strong>−</strong>. Wejście <strong>+</strong> dołączone do dzielnika napięcia wyjściowego: $R_2$ z wyjścia do wejścia +, $R_1$ z wejścia + do masy (dodatnie sprzężenie zwrotne). Układ z wykładu nie ma osobnego wejścia napięcia odniesienia.</p>
+<p><strong>Wyprowadzenie.</strong> Prąd wejścia „+” pomijamy, więc przez $R_1$ i $R_2$ płynie ten sam prąd, a $U^+$ jest napięciem dzielnika:</p>
+<p>$$U^+ = \frac{R_1}{R_1 + R_2}\,U_{OUT}$$</p>
+<p>Przełączenie następuje, gdy $U_{IN} = U^+$:</p>
+<ul>
+<li>wyjście w stanie wysokim $U_{MAX}$ – próg przy <strong>rosnącym</strong> $U_{IN}$ (po jego przekroczeniu wyjście spada do $U_{MIN}$):
+$$U_{IN,H} = \frac{R_1}{R_1+R_2}\,U_{MAX}$$</li>
+<li>wyjście w stanie niskim $U_{MIN}$ – próg przy <strong>malejącym</strong> $U_{IN}$ (poniżej niego wyjście wraca do $U_{MAX}$):
+$$U_{IN,L} = \frac{R_1}{R_1+R_2}\,U_{MIN}$$</li>
+</ul>
+<p><strong>Szerokość histerezy:</strong></p>
+<p>$$\Delta U_{IN} = \frac{R_1}{R_1+R_2}\left(U_{MAX} - U_{MIN}\right)$$</p>
+<p><strong>Charakterystyka przejściowa (rys. 6.3b).</strong> Dla małych $U_{IN}$ wyjście jest wysokie. Przy rosnącym $U_{IN}$ przeskakuje w dół przy $U_{IN,H}$; przy malejącym wraca do stanu wysokiego dopiero przy $U_{IN,L}$. Pętla obiegana jest zgodnie z ruchem wskazówek zegara; stan wyjścia jest <strong>przeciwny</strong> do kierunku zmian wejścia (stąd „odwracający”). Taki układ to przerzutnik Schmitta.</p>
+<h2 id="p24">Pytanie 24. Komparator okienkowy</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować schemat komparatora okienkowego oraz jego charakterystykę przejściową z oznaczeniem napięć odniesienia. Czy jest możliwe dobranie napięć odniesienia $U_{REF1}$ i $U_{REF2}$ w taki sposób, aby wyjście układu nie przełączyło się nigdy przy dowolnych zmianach napięcia na wejściu?</p>
+</blockquote>
+<figure><a href="img/r6_4.svg" target="_blank" rel="noopener"><img src="img/r6_4.svg" alt="Rys. 6.4. Komparator okienkowy: (a) schemat, (b) charakterystyka przejściowa dla U_REF1 &lt; U_REF2" loading="lazy"></a><figcaption>Rys. 6.4. Komparator okienkowy: (a) schemat, (b) charakterystyka przejściowa dla U_REF1 &lt; U_REF2</figcaption></figure>
+<p><strong>Schemat.</strong> Dwa komparatory i bramka AND. Komparator sprawdza, czy $U_{IN}$ mieści się w przedziale od $U_{REF1}$ do $U_{REF2}$ (przy $U_{REF1} &lt; U_{REF2}$).</p>
+<ul>
+<li><strong>Komparator górny:</strong> $U_{REF2}$ na wejście +, $U_{IN}$ na wejście −. Wyjście wysokie, gdy $U_{IN} &lt; U_{REF2}$.</li>
+<li><strong>Komparator dolny:</strong> $U_{IN}$ na wejście +, $U_{REF1}$ na wejście −. Wyjście wysokie, gdy $U_{IN} &gt; U_{REF1}$.</li>
+<li><strong>Bramka AND</strong> łączy oba wyjścia: $U_{OUT}$ jest wysokie tylko wtedy, gdy oba warunki są spełnione jednocześnie.</li>
+</ul>
+<p><strong>Charakterystyka przejściowa.</strong></p>
+<p>$$U_{OUT} = \begin{cases} U_{OUT,MAX} &amp; \text{dla } U_{REF1} &lt; U_{IN} &lt; U_{REF2} \quad\text{(w „oknie”)} \\ U_{OUT,MIN} &amp; \text{dla } U_{IN} &lt; U_{REF1} \text{ lub } U_{IN} &gt; U_{REF2} \end{cases}$$</p>
+<p><strong>Czy wyjście może się nigdy nie przełączyć? Tak.</strong> Jeśli dobierzemy $U_{REF1} &gt; U_{REF2}$ (lub $U_{REF1} = U_{REF2}$), okno jest puste: nie istnieje $U_{IN}$, które byłoby jednocześnie większe od $U_{REF1}$ i mniejsze od $U_{REF2}$. Zawsze co najmniej jeden komparator daje stan niski, więc bramka AND utrzymuje <strong>stały stan niski na wyjściu dla każdej wartości $U_{IN}$</strong>.</p></section>
+<section class="topic" id="sec-t7"><h1 id="t7">Temat 7. Bramki logiczne i układy kombinacyjne</h1>
+<p><strong>Przypomnienie – prawa De Morgana (używane w pytaniach 25–28 i 35):</strong></p>
+<p>$$\overline{a\cdot b} = \overline{a} + \overline{b}, \qquad \overline{a + b} = \overline{a}\cdot\overline{b}$$</p>
+<p>Bramki NAND i NOR są <strong>uniwersalne</strong> – każdą funkcję logiczną można zbudować z samych NAND albo z samych NOR. Negację uzyskuje się, łącząc oba wejścia bramki: $\overline{A\cdot A} = \overline{A}$, $\overline{A + A} = \overline{A}$.</p>
+<h2 id="p25">Pytanie 25. Nierównoważność (XOR) i realizacja z bramek NAND</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Zdefiniować operator nierównoważności (suma modulo 2) $A \oplus B$ poprzez iloczyn logiczny, sumę logiczną i negację. Podać międzynarodowy symbol bramki realizującej $A \oplus B$ i zaproponować schemat równoważnego układu złożonego z samych bramek NAND.</p>
+</blockquote>
+<p><strong>Definicja.</strong> Wynik jest 1, gdy argumenty są <strong>różne</strong>:</p>
+<p>$$A \oplus B = A\,\overline{B} + \overline{A}\,B$$</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>$A \oplus B$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Symbol.</strong> Bramka EXOR (XOR, ALBO). Norma IEC: prostokąt z oznaczeniem <strong>„=1”</strong>. Norma ANSI/IEEE: kształt bramki OR z dodatkową łukową linią po stronie wejść (rys. 7.1a). Obie normy (IEEE Std 91/91a-1991, IEC 60617-12) są dopuszczone.</p>
+<p><strong>Realizacja z 4 bramek NAND (rys. 7.1b):</strong></p>
+<p>$$N_1 = \overline{A B}, \qquad N_2 = \overline{A\,N_1}, \qquad N_3 = \overline{B\,N_1}, \qquad Y = \overline{N_2\,N_3}$$</p>
+<p><strong>Dowód.</strong> $N_2 = \overline{A\cdot\overline{AB}} = \overline{A(\overline{A} + \overline{B})} = \overline{A\overline{B}}$, analogicznie $N_3 = \overline{\overline{A}B}$. Stąd z prawa De Morgana:</p>
+<p>$$Y = \overline{\overline{A\overline{B}}\cdot\overline{\overline{A}B}} = A\overline{B} + \overline{A}B = A \oplus B$$</p>
+<figure><a href="img/r7_1.svg" target="_blank" rel="noopener"><img src="img/r7_1.svg" alt="Rys. 7.1. (a) Symbole bramki EXOR: ANSI i IEC; (b) realizacja EXOR z czterech bramek NAND" loading="lazy"></a><figcaption>Rys. 7.1. (a) Symbole bramki EXOR: ANSI i IEC; (b) realizacja EXOR z czterech bramek NAND</figcaption></figure>
+<h2 id="p26">Pytanie 26. Równoważność (XNOR) i realizacja z bramek NOR</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Zdefiniować operator równoważności (parzystości) $A \otimes B$ poprzez iloczyn, sumę i negację. Podać międzynarodowy symbol bramki realizującej $A \otimes B$ i zaproponować schemat równoważnego układu z samych bramek NOR.</p>
+</blockquote>
+<p><strong>Definicja.</strong> Wynik jest 1, gdy argumenty są <strong>równe</strong>:</p>
+<p>$$A \otimes B = A\,B + \overline{A}\,\overline{B} = \overline{A \oplus B}$$</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>$A \otimes B$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Symbol.</strong> Bramka EXNOR (XNOR, ALBO-NIE). Norma IEC: prostokąt <strong>„=1”</strong> z kółkiem negacji na wyjściu. Norma ANSI/IEEE: symbol XOR z kółkiem negacji na wyjściu (rys. 7.2a).</p>
+<p><strong>Realizacja z 4 bramek NOR (rys. 7.2b):</strong></p>
+<p>$$N_1 = \overline{A + B}, \qquad N_2 = \overline{A + N_1}, \qquad N_3 = \overline{B + N_1}, \qquad Y = \overline{N_2 + N_3}$$</p>
+<p><strong>Dowód.</strong> $N_1 = \overline{A}\,\overline{B}$; $N_2 = \overline{A + \overline{A}\,\overline{B}} = \overline{A + \overline{B}} = \overline{A}B$ (tożsamość $a + \overline{a}b = a + b$); analogicznie $N_3 = A\overline{B}$. Stąd:</p>
+<p>$$Y = \overline{\overline{A}B + A\overline{B}} = \overline{A \oplus B} = AB + \overline{A}\,\overline{B} = A \otimes B$$</p>
+<figure><a href="img/r7_2.svg" target="_blank" rel="noopener"><img src="img/r7_2.svg" alt="Rys. 7.2. (a) Symbole bramki EXNOR: ANSI i IEC; (b) realizacja EXNOR z czterech bramek NOR" loading="lazy"></a><figcaption>Rys. 7.2. (a) Symbole bramki EXNOR: ANSI i IEC; (b) realizacja EXNOR z czterech bramek NOR</figcaption></figure>
+<h2 id="p27">Pytanie 27. Bramka NAND zbudowana z bramek NOR</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Podać jeden z międzynarodowych symboli i tablicę prawdy bramki NAND. Wykorzystując prawa De Morgana zaproponować schemat możliwie prostego układu z samych bramek NOR, który realizuje funkcję NAND.</p>
+</blockquote>
+<p><strong>Symbol (rys. 7.3a):</strong> ANSI – kształt bramki AND z kółkiem negacji na wyjściu; IEC – prostokąt <strong>„&amp;”</strong> z kółkiem negacji na wyjściu.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>$Y = \overline{AB}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Przekształcenie (De Morgan + podwójne przeczenie):</strong></p>
+<p>$$Y = \overline{A B} = \overline{A} + \overline{B} = \overline{\overline{\overline{A} + \overline{B}}}$$</p>
+<p><strong>Układ z 4 bramek NOR (rys. 7.3b):</strong></p>
+<ol>
+<li>dwie bramki NOR z połączonymi wejściami jako inwertery: $\overline{A} = \overline{A + A}$, $\overline{B} = \overline{B + B}$,</li>
+<li>bramka NOR: $\overline{\overline{A} + \overline{B}} = AB$,</li>
+<li>bramka NOR z połączonymi wejściami jako inwerter na wyjściu: $Y = \overline{AB}$.</li>
+</ol>
+<figure><a href="img/r7_3.svg" target="_blank" rel="noopener"><img src="img/r7_3.svg" alt="Rys. 7.3. (a) Symbole bramki NAND: ANSI i IEC; (b) realizacja NAND z czterech bramek NOR" loading="lazy"></a><figcaption>Rys. 7.3. (a) Symbole bramki NAND: ANSI i IEC; (b) realizacja NAND z czterech bramek NOR</figcaption></figure>
+<h2 id="p28">Pytanie 28. Bramka NOR zbudowana z bramek NAND</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Podać jeden z międzynarodowych symboli i tablicę prawdy bramki NOR. Wykorzystując prawa De Morgana zaproponować schemat możliwie prostego układu z samych bramek NAND, który realizuje funkcję NOR.</p>
+</blockquote>
+<p><strong>Symbol (rys. 7.4a):</strong> ANSI – kształt bramki OR z kółkiem negacji na wyjściu; IEC – prostokąt <strong>„≥1”</strong> z kółkiem negacji na wyjściu.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>$Y = \overline{A + B}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Przekształcenie:</strong></p>
+<p>$$Y = \overline{A + B} = \overline{A}\cdot\overline{B} = \overline{\overline{\overline{A}\cdot\overline{B}}}$$</p>
+<p><strong>Układ z 4 bramek NAND (rys. 7.4b):</strong></p>
+<ol>
+<li>dwie bramki NAND z połączonymi wejściami jako inwertery: $\overline{A}$, $\overline{B}$,</li>
+<li>bramka NAND: $\overline{\overline{A}\cdot\overline{B}} = A + B$,</li>
+<li>bramka NAND z połączonymi wejściami jako inwerter: $Y = \overline{A + B}$.</li>
+</ol>
+<figure><a href="img/r7_4.svg" target="_blank" rel="noopener"><img src="img/r7_4.svg" alt="Rys. 7.4. (a) Symbole bramki NOR: ANSI i IEC; (b) realizacja NOR z czterech bramek NAND" loading="lazy"></a><figcaption>Rys. 7.4. (a) Symbole bramki NOR: ANSI i IEC; (b) realizacja NOR z czterech bramek NAND</figcaption></figure>
+<h2 id="p29">Pytanie 29. Standard napięć TTL</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Zdefiniować standard napięć wykorzystywanych w układach TTL do reprezentowania stanu L oraz H. Omówić osobno wejścia i wyjścia elementów logicznych i wyjaśnić, dlaczego standardy napięć dla wejść i wyjść nie są identyczne.</p>
+</blockquote>
+<p>Standardowe zasilanie układów TTL: <strong>+5 V ± 5%</strong> (4,75–5,25 V).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Stan L (niski)</th>
+<th>Obszar nieokreślony</th>
+<th>Stan H (wysoki)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wyjście</strong> (gwarantuje)</td>
+<td>0,0 – 0,4 V</td>
+<td>0,4 – 2,4 V</td>
+<td>2,4 – 5,0 V</td>
+</tr>
+<tr>
+<td><strong>Wejście</strong> (akceptuje)</td>
+<td>0,0 – 0,8 V</td>
+<td>0,8 – 2,0 V</td>
+<td>2,0 – 5,0 V</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="img/r7_5.svg" target="_blank" rel="noopener"><img src="img/r7_5.svg" alt="Rys. 7.5. Poziomy napięć dla wyjść i wejść układów TTL oraz marginesy zakłóceń" loading="lazy"></a><figcaption>Rys. 7.5. Poziomy napięć dla wyjść i wejść układów TTL oraz marginesy zakłóceń</figcaption></figure>
+<ul>
+<li><strong>Wyjście</strong> bramki sterującej <strong>gwarantuje</strong> napięcie nie większe niż 0,4 V w stanie L i nie mniejsze niż 2,4 V w stanie H.</li>
+<li><strong>Wejście</strong> bramki sterowanej <strong>rozpoznaje</strong> jako L każde napięcie do 0,8 V, a jako H każde od 2,0 V.</li>
+<li>Napięcia pomiędzy granicami (na wejściu 0,8–2,0 V) dają stan nieokreślony.</li>
+</ul>
+<p><strong>Dlaczego progi wejść i wyjść są różne?</strong> Żeby zapewnić <strong>margines zakłóceń statycznych</strong>. To maksymalna amplituda zakłócenia, która działając na wejście nie zmieni niepożądanie stanu wyjścia. Gwarantowany margines to różnica między poziomem gwarantowanym na wyjściu bramki sterującej a poziomem wymaganym na wejściu bramki sterowanej:</p>
+<p>$$\text{stan L: } 0{,}8\text{ V} - 0{,}4\text{ V} = 0{,}4\text{ V}, \qquad \text{stan H: } 2{,}4\text{ V} - 2{,}0\text{ V} = 0{,}4\text{ V}$$</p>
+<p>W rodzinie TTL wymaga się marginesu <strong>co najmniej 0,4 V dla obu stanów</strong>. Dzięki temu zakłócenia na linii do ±0,4 V (oraz spadki napięć na połączeniach, rozrzut parametrów, wpływ temperatury i obciążenia wyjścia) nie zmieniają stanu logicznego odczytanego przez wejście.</p>
+<h2 id="p30">Pytanie 30. Bezpośrednie łączenie wyjść bramek</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Czy istnieją bramki, których wyjścia wolno łączyć bezpośrednio ze sobą? Jeżeli tak, to jakie to są bramki i jakiemu działaniu odpowiada bezpośrednie połączenie ich wyjść?</p>
+</blockquote>
+<p><strong>Tak – bramki z wyjściami typu otwarty kolektor</strong> (TTL, np. układ 7403 z czterema bramkami NAND; w CMOS odpowiednikiem jest otwarty dren). Ich wyjście to tylko tranzystor zwierający linię do masy, bez tranzystora podciągającego do $U_{CC}$. Połączone wyjścia wymagają <strong>wspólnego rezystora podciągającego</strong> (1–5 kΩ) do $+U_{CC}$.</p>
+<figure><a href="img/r7_6.svg" target="_blank" rel="noopener"><img src="img/r7_6.svg" alt="Rys. 7.6. Iloczyn na przewodzie z bramek NAND z otwartym kolektorem i jego odpowiednik z bramek standardowych" loading="lazy"></a><figcaption>Rys. 7.6. Iloczyn na przewodzie z bramek NAND z otwartym kolektorem i jego odpowiednik z bramek standardowych</figcaption></figure>
+<p><strong>Działanie – iloczyn na przewodzie (ang. <em>wired-AND</em>).</strong> Linia ma stan wysoki tylko wtedy, gdy <strong>wszystkie</strong> wyjścia są w stanie H (wszystkie tranzystory wyjściowe zatkane). Wystarczy, że jedno wyjście jest w stanie L, aby ściągnęło całą linię do masy. Jest to więc iloczyn logiczny (AND) stanów wyjść:</p>
+<p>$$Y = Y_1 \cdot Y_2 \cdot \ldots \cdot Y_n$$</p>
+<p>Dla bramek NAND: $Y = \overline{A_1B_1}\cdot\overline{A_2B_2}\cdot\ldots = \overline{A_1B_1 + A_2B_2 + \ldots}$ (funkcja AND-OR-NOT).</p>
+<p><strong>Inne zastosowania wyjść z otwartym kolektorem:</strong> dwukierunkowa transmisja danych po jednej linii, sterowanie diodami LED i przekaźnikami, wyjścia narażone na zwarcia.</p>
+<p><strong>Bramek ze standardowymi wyjściami (przeciwsobnymi, push-pull) nie wolno łączyć.</strong> Gdy jedno wyjście jest w stanie H, a drugie w stanie L, przez tranzystory wyjściowe płynie prąd zwarcia od $U_{CC}$ do masy. Stan linii jest nieokreślony, a bramki mogą ulec uszkodzeniu.</p>
+<h2 id="p31">Pytanie 31. Nadmiarowe wejścia bramek TTL</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Podać sposoby poprawnego postępowania z nadmiarowymi wejściami bramek TTL. Rozważyć osobno przypadki bramek NAND oraz NOR. Czy dopuszczalne jest pozostawienie niepodłączonych wejść?</p>
+</blockquote>
+<p>W TTL <strong>niepodłączone wejście zachowuje się jak stan 1 (H)</strong>. Zasada: nieużywane wejście trzeba ustawić w stanie, który <strong>nie zmienia funkcji</strong> bramki – dla AND/NAND jest to 1, dla OR/NOR jest to 0.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sposób</th>
+<th>Bramki AND / NAND</th>
+<th>Bramki OR / NOR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wejście niepodłączone (NC)</td>
+<td>poprawne <strong>z ograniczeniami</strong></td>
+<td><strong>błędne</strong></td>
+</tr>
+<tr>
+<td>Połączenie z używanym wejściem</td>
+<td>poprawne</td>
+<td>poprawne <strong>z ograniczeniami</strong></td>
+</tr>
+<tr>
+<td>Do $+U_{CC}$ przez rezystor 1–5 kΩ</td>
+<td>poprawne</td>
+<td>– (dałoby stałe 1 na wyjściu OR)</td>
+</tr>
+<tr>
+<td>Bezpośrednio do $+U_{CC}$</td>
+<td>poprawne <strong>z ograniczeniami</strong></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Do masy</td>
+<td>– (dałoby stałe 0 na wyjściu AND)</td>
+<td>poprawne</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ograniczenia i uzasadnienie:</strong></p>
+<ul>
+<li><strong>NAND, niepodłączone wejście</strong> – działa (wejście „widzi” 1), ale wydłuża czas propagacji z wejść podłączonych i zwiększa podatność na zakłócenia.</li>
+<li><strong>NAND, wprost do $U_{CC}$</strong> – dozwolone tylko dla $U_{CC} = 4{,}75 \dots 5{,}25$ V. Niektórzy producenci dopuszczają wyższe zasilanie (np. do 7 V w UCY7400), ale napięcie wejściowe musi być mniejsze (np. 5,5 V), więc wtedy potrzebny jest rezystor.</li>
+<li><strong>NOR, niepodłączone wejście</strong> – błąd: wejście „widzi” 1, więc wyjście NOR jest stale w stanie 0, niezależnie od pozostałych wejść.</li>
+<li><strong>NOR, połączenie z używanym wejściem</strong> – zwielokrotnia pojemność i prąd wejściowy obciążające bramkę sterującą.</li>
+</ul>
+<p><strong>Odpowiedź:</strong> pozostawienie niepodłączonych wejść jest dopuszczalne tylko w bramkach AND/NAND (z ograniczeniami, niezalecane); w bramkach OR/NOR jest błędem.</p>
+<h2 id="p32">Pytanie 32. Nadmiarowe wejścia bramek CMOS</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Podać sposoby poprawnego postępowania z nadmiarowymi wejściami bramek CMOS. Rozważyć osobno przypadki bramek NAND oraz NOR. Czy dopuszczalne jest pozostawienie niepodłączonych wejść?</p>
+</blockquote>
+<p>W CMOS <strong>nie można założyć żadnego określonego stanu wejścia niepodłączonego</strong> – wejście ma bardzo dużą impedancję, więc jego potencjał „pływa” i stan może się zmieniać pod wpływem zakłóceń.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sposób</th>
+<th>Bramki AND / NAND</th>
+<th>Bramki OR / NOR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wejście niepodłączone (NC)</td>
+<td><strong>błędne</strong></td>
+<td><strong>błędne</strong></td>
+</tr>
+<tr>
+<td>Połączenie z używanym wejściem</td>
+<td>poprawne</td>
+<td>poprawne</td>
+</tr>
+<tr>
+<td>Do $+U_{CC}$ przez rezystor 1–50 kΩ</td>
+<td>poprawne</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Bezpośrednio do $+U_{CC}$</td>
+<td>poprawne</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Do masy</td>
+<td>–</td>
+<td>poprawne</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Łączenie wejść ze sobą nie sprawia problemów z prądem – prądy wejściowe CMOS są bardzo małe w porównaniu z prądami wyjściowymi. Trzeba jednak pamiętać, że <strong>sumują się pojemności wejściowe</strong> (wolniejsze przełączanie).</li>
+<li>Bezpośrednie połączenie z $U_{CC}$ jest w CMOS w pełni poprawne (w przeciwieństwie do TTL), bo napięcie wejściowe może być równe napięciu zasilania, które w rodzinie 40xx/45xx może wynosić nawet 2–20 V.</li>
+</ul>
+<p><strong>Odpowiedź:</strong> w układach CMOS pozostawienie niepodłączonych wejść jest <strong>niedopuszczalne</strong> dla wszystkich typów bramek.</p>
+<h2 id="p33">Pytanie 33. Postać kanoniczna sumy</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Zmienna Y zależy od A, B, C według tabeli prawdy. Przedstawić tę zależność funkcją logiczną w postaci kanonicznej sumy (bez dalszej minimalizacji); „–” oznacza stan dowolny.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>Y</th>
+<th>iloczyn pełny (mintermin)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td>$\overline{A}\,\overline{B}\,\overline{C}$</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>–</td>
+<td>($\overline{A}\,\overline{B}\,C$ – stan dowolny)</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td>$A\,\overline{B}\,\overline{C}$</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td><strong>1</strong></td>
+<td>$A\,\overline{B}\,C$</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Metoda.</strong> Postać kanoniczna sumy to suma iloczynów pełnych (zawierających wszystkie zmienne) dla wierszy, w których $Y = 1$. W iloczynie zmienną równą 0 bierzemy z negacją, a równą 1 – wprost, tak aby iloczyn dawał 1 dokładnie dla tego wiersza.</p>
+<p>$$\boxed{Y = \overline{A}\,\overline{B}\,\overline{C} + A\,\overline{B}\,\overline{C} + A\,\overline{B}\,C}$$</p>
+<p>Stan dowolny („–”) można przyjąć jako 0 (wtedy go pomijamy, jak wyżej) albo jako 1 – wtedy dochodzi czwarty składnik $\overline{A}\,\overline{B}\,C$. Dla porównania, po minimalizacji z „–” = 1 funkcja upraszcza się do $Y = \overline{B}$.</p>
+<h2 id="p34">Pytanie 34. Synteza możliwie prostej funkcji</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Przeprowadzić dowolną metodą syntezę możliwie prostej funkcji logicznej Y, która odpowiada tabeli prawdy (zmienne A, B, C, D).</p>
+</blockquote>
+<p>W treści zadania jest $Y = f(A, B, C)$, ale tabela zawiera cztery zmienne, więc szukamy $Y = f(A, B, C, D)$.</p>
+<p><strong>Krok 1 – wiersze z $Y = 1$</strong> (numer dziesiętny wiersza ABCD): 0000 (0), 0001 (1), 0100 (4), 0101 (5), 0111 (7), 1101 (13), 1111 (15). Pozostałe wiersze dają 0.</p>
+<p><strong>Krok 2 – tablica Karnaugha</strong> (wiersze AB, kolumny CD, oba w kodzie Graya):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>AB \ CD</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>00</strong></td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>01</strong></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>11</strong></td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="img/r7_7.svg" target="_blank" rel="noopener"><img src="img/r7_7.svg" alt="Rys. 7.7. Tablica Karnaugha dla pytania 34 z dwiema grupami jedynek" loading="lazy"></a><figcaption>Rys. 7.7. Tablica Karnaugha dla pytania 34 z dwiema grupami jedynek</figcaption></figure>
+<p><strong>Krok 3 – grupowanie jedynek</strong> w największe prostokąty po $2^n$ komórek:</p>
+<ul>
+<li><strong>grupa 1</strong> – kwadrat 0, 1, 4, 5 (AB = 00, 01; CD = 00, 01): stałe są $A = 0$ i $C = 0$, zmieniają się B i D → iloczyn $\overline{A}\,\overline{C}$,</li>
+<li><strong>grupa 2</strong> – kwadrat 5, 7, 13, 15 (AB = 01, 11; CD = 01, 11): stałe są $B = 1$ i $D = 1$ → iloczyn $BD$.</li>
+</ul>
+<p>Komórka 5 należy do obu grup (wolno). Wszystkie jedynki są pokryte.</p>
+<p>$$\boxed{Y = \overline{A}\,\overline{C} + B\,D}$$</p>
+<p><strong>Sprawdzenie</strong> dla kilku wierszy: 0111 → $\overline{A}\,\overline{C} = 0$, $BD = 1$ → Y = 1 ✓; 1101 → $BD = 1$ ✓; 0110 → oba składniki 0 → Y = 0 ✓; 1000 → Y = 0 ✓. Postać kanoniczna miałaby 7 iloczynów po 4 zmienne; postać minimalna ma 2 iloczyny po 2 zmienne.</p>
+<h2 id="p35">Pytanie 35. Funkcja $Y = \overline{A}\,\overline{C} + BD + C$ z bramek NAND</h2>
+<blockquote class="q"><span class="qlabel">Treść pytania</span>
+<p>Narysować schemat układu z samych bramek NAND, który realizuje funkcję $Y = \overline{A}\,\overline{C} + BD + C$. Zapisać przekształcenie funkcji z wykorzystaniem praw De Morgana do postaci, która odpowiada dosłownie strukturze układu, tzn. wykorzystuje wyłącznie operatory negacji oraz zanegowanego iloczynu logicznego.</p>
+</blockquote>
+<p><strong>Przekształcenie.</strong> Stosujemy podwójne przeczenie i prawo De Morgana $\overline{X + Y + Z} = \overline{X}\cdot\overline{Y}\cdot\overline{Z}$:</p>
+<p>$$Y = \overline{\overline{\overline{A}\,\overline{C} + BD + C}} = \overline{\overline{\overline{A}\,\overline{C}}\cdot\overline{BD}\cdot\overline{C}}$$</p>
+<p>Negacje pojedynczych zmiennych realizujemy bramkami NAND z połączonymi wejściami: $\overline{A} = \overline{A\cdot A}$, $\overline{C} = \overline{C\cdot C}$. Postać odpowiadająca dosłownie strukturze układu:</p>
+<p>$$\boxed{Y = \overline{\;\overline{\;\overline{A\cdot A}\cdot\overline{C\cdot C}\;}\cdot\overline{B\cdot D}\cdot\overline{C\cdot C}\;}}$$</p>
+<p><strong>Układ (rys. 7.8) – 5 bramek NAND:</strong></p>
+<ol>
+<li>$G_1$ (NAND 2-wej., wejścia połączone): $\overline{A}$</li>
+<li>$G_2$ (NAND 2-wej., wejścia połączone): $\overline{C}$</li>
+<li>$G_3$ (NAND 2-wej.): $\overline{\overline{A}\cdot\overline{C}}$ – wejścia z $G_1$ i $G_2$</li>
+<li>$G_4$ (NAND 2-wej.): $\overline{BD}$</li>
+<li>$G_5$ (NAND 3-wej.): $Y$ – wejścia z $G_3$, $G_4$ i $G_2$ (wyjście $\overline{C}$ wykorzystane dwukrotnie)</li>
+</ol>
+<figure><a href="img/r7_8.svg" target="_blank" rel="noopener"><img src="img/r7_8.svg" alt="Rys. 7.8. Realizacja funkcji Y = A̅C̅ + BD + C z bramek NAND" loading="lazy"></a><figcaption>Rys. 7.8. Realizacja funkcji Y = A̅C̅ + BD + C z bramek NAND</figcaption></figure>
+<p><strong>Uwaga (uproszczenie).</strong> Z tożsamości $a + \overline{a}b = a + b$ mamy $\overline{A}\,\overline{C} + C = \overline{A} + C$, więc $Y = \overline{A} + C + BD = \overline{A\cdot\overline{C}\cdot\overline{BD}}$. Ten układ wymaga tylko 3 bramek NAND ($\overline{C}$, $\overline{BD}$ i jednej 3-wejściowej), ale zadanie wymaga przekształcenia danej postaci funkcji, więc podstawową odpowiedzią jest układ z rys. 7.8.</p></section>
+<footer>
+  Opracowanie studenckie na podstawie wykładów z Podstaw elektroniki (Instytut Fizyki, FTIMS PŁ, 2026). Oznaczenia i nazwy obszarów pracy przyjęto zgodnie ze slajdami wykładowymi. Rysunki wykonano na nowo (schemdraw, matplotlib).
+</footer>
+</div>
+</main>
+<button id="totop" aria-label="Do góry">↑</button>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}],
+      throwOnError: false
+    });
+  }
+  // anchors on questions
+  document.querySelectorAll("section.topic h2[id]").forEach(function (h) {
+    var a = document.createElement("a"); a.className = "anchor"; a.href = "#" + h.id; a.textContent = "#";
+    a.setAttribute("aria-label", "Link do pytania"); h.appendChild(a);
+  });
+  // mobile menu
+  var body = document.body;
+  document.getElementById("menu-btn").addEventListener("click", function () { body.classList.toggle("nav-open"); });
+  document.querySelectorAll("#side a").forEach(function (a) { a.addEventListener("click", function () { body.classList.remove("nav-open"); }); });
+  // filter
+  var f = document.getElementById("filter");
+  f.addEventListener("input", function () {
+    var q = f.value.trim().toLowerCase();
+    document.querySelectorAll("#toc > li").forEach(function (t) {
+      var any = false;
+      t.querySelectorAll("ol li").forEach(function (li) {
+        var hit = !q || li.textContent.toLowerCase().indexOf(q) >= 0 || t.firstElementChild.textContent.toLowerCase().indexOf(q) >= 0;
+        li.style.display = hit ? "" : "none"; if (hit) any = true;
+      });
+      t.style.display = any ? "" : "none";
+    });
+  });
+  // active link + to-top
+  var links = {}; document.querySelectorAll("#side a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  var heads = Array.prototype.slice.call(document.querySelectorAll("section.topic h1[id], section.topic h2[id]"));
+  var totop = document.getElementById("totop");
+  totop.addEventListener("click", function () { window.scrollTo({top: 0}); });
+  var cur = null;
+  function onScroll() {
+    totop.classList.toggle("show", window.scrollY > 800);
+    var y = window.scrollY + 90, id = null;
+    for (var i = 0; i < heads.length; i++) { if (heads[i].offsetTop <= y) id = heads[i].id; else break; }
+    if (id !== cur) {
+      if (cur && links[cur]) links[cur].classList.remove("active");
+      if (id && links[id]) { links[id].classList.add("active"); links[id].scrollIntoView({block: "nearest"}); }
+      cur = id;
+    }
+  }
+  window.addEventListener("scroll", onScroll, {passive: true}); onScroll();
+});
+</script>
+</body>
+</html>
