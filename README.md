@@ -1,10 +1,10 @@
 # Podstawy elektroniki – opracowanie pytań na kolokwium 2026/2027
 
-Statyczna strona HTML z opracowaniem wszystkich 35 pytań z listy tematów na kolokwium wykładowe z Podstaw elektroniki (7 tematów: prawa Kirchhoffa, złącze PN i diody, tranzystory, RLC i filtry, wzmacniacz operacyjny, komparatory, bramki logiczne). Treść oparta na materiałach z wykładów 1–7.
+Statyczna strona HTML z rozwiązaniami wszystkich 35 pytań z listy tematów na kolokwium wykładowe z Podstaw elektroniki: przy każdym pytaniu polecenie (dokładna treść z listy) i rozwiązanie. Rozwiązania oparte na materiałach z wykładów 1–7.
 
-- `index.html` – cała strona (spis treści, wyszukiwarka pytań, wzory w KaTeX ładowanym z CDN jsDelivr),
+- `index.html` – cała strona: wyszukiwarka pytań po tytule lub numerze (skrót klawiszowy `/`), spis treści, wzory w KaTeX ładowanym z CDN jsDelivr,
 - `img/` – 37 rysunków SVG (schematy i charakterystyki),
-- `zrodla/` – źródła: treść w Markdown (`src/t1.md` … `src/t7.md`), skrypty rysunków (`figs/`) i skrypt budujący.
+- `zrodla/` – źródła: rozwiązania w Markdown (`src/t1.md` … `src/t7.md`), treść poleceń (`polecenia.py`), skrypty rysunków (`figs/`) i skrypt budujący.
 
 ## Hosting na GitHub Pages
 
