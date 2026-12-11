@@ -162,19 +162,19 @@ def r7_7():
     ax.set_xlim(-1.3, 4.3); ax.set_ylim(-1.0, 5.0); ax.set_aspect("equal"); ax.axis("off")
     gray = ["00", "01", "11", "10"]
     ones = {0, 1, 4, 5, 7, 13, 15}
-    for r, ab in enumerate(gray):
-        for c, cd in enumerate(gray):
+    for r, cd in enumerate(gray):
+        for c, ab in enumerate(gray):
             v = int(ab + cd, 2)
             x, y = c, 3 - r
             ax.add_patch(Rectangle((x, y), 1, 1, fc="white", ec="k", lw=1))
             ax.text(x + 0.5, y + 0.5, "1" if v in ones else "0", ha="center", va="center", fontsize=14,
                     fontweight="bold" if v in ones else "normal")
             ax.text(x + 0.85, y + 0.12, str(v), ha="center", va="center", fontsize=7, color=GRY)
-        ax.text(-0.15, 3 - r + 0.5, ab, ha="right", va="center", fontsize=11)
-    for c, cd in enumerate(gray):
-        ax.text(c + 0.5, 4.15, cd, ha="center", va="bottom", fontsize=11)
+        ax.text(-0.15, 3 - r + 0.5, cd, ha="right", va="center", fontsize=11)
+    for c, ab in enumerate(gray):
+        ax.text(c + 0.5, 4.15, ab, ha="center", va="bottom", fontsize=11)
     ax.plot([-0.9, 0], [4.9, 4.0], "k", lw=1)
-    ax.text(-0.95, 4.35, "AB", fontsize=11, ha="center"); ax.text(-0.2, 4.75, "CD", fontsize=11)
+    ax.text(-0.95, 4.35, "CD", fontsize=11, ha="center"); ax.text(-0.2, 4.75, "AB", fontsize=11)
     ax.add_patch(FancyBboxPatch((0.08, 2.08), 1.84, 1.84, boxstyle="round,pad=0,rounding_size=0.25",
                                 fc=ACC, alpha=0.15, ec=ACC, lw=2.2))
     ax.add_patch(FancyBboxPatch((1.14, 1.14), 1.72, 1.72, boxstyle="round,pad=0,rounding_size=0.25",
